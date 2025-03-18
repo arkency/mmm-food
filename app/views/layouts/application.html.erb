@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="https://use.typekit.net/jsa1xez.css">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -22,7 +24,17 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="min-h-dvh flex flex-col py-2 bg-gray-100">
+    <header class="container mx-auto py-4">
+      <h1 class="text-4xl font-extrabold "><span class="leading-none border-b-6 tracking-tight border-b-black inline-block">Mmm Food</span></h1>
+    </header>
+    <main class="container mx-auto flex-1">
+      <%= yield %>
+    </main>
+    <footer class="text-center text-sm uppercase flex justify-center items-center">
+      <p class="bg-gray-50 px-4 py-2 rounded-full">
+        &copy; 2025 Mmm Food
+      </p>
+    </footer>
   </body>
 </html>

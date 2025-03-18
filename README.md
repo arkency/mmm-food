@@ -1,24 +1,17 @@
-# README
+# Mmm Food
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Rails 8 app with(out) Hotwire and TailwindCSS.
 
-Things you may want to cover:
+## SUPER IMPORTANT
 
-* Ruby version
+Install all the dependencies before the workshop - it'll save you a lot of time!
 
-* System dependencies
 
-* Configuration
+## Development
 
-* Database creation
+```bash
+./bin/dev
+```
 
-* Database initialization
 
-* How to run the test suite
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...

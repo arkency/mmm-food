@@ -1,0 +1,9 @@
+
+
+<ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 my-24">
+  <% @products.each do |product| %>
+    <li>
+      <%= render "product", product: product %>
+    </li>
+  <% end %>
+</ul>

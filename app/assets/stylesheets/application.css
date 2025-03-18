@@ -8,3 +8,12 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+ @import url("https://use.typekit.net/jsa1xez.css");
+
+
+ @layer base {
+    body {
+        font-family: 'polymath', sans-serif;
+    }
+}

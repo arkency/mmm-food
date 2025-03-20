@@ -1,7 +1,55 @@
-<h1>Order</h1>
 
-<%= @order.order_items.each do |item| %>
-  <%= item.product.name %>
-  <%= item.quantity %>
-<% end %>
+<main class="grid grid-cols-[1fr_20rem] my-10 gap-8">
+  <div class="col-span-2">
+    <h1 class="text-2xl uppercase font-bold mb-6 flex justify-between items-center">Order <%= @order.uid %></h1>
+  </div>
+  <div class="bg-white p-8 rounded-lg shadow-lg">
+<h2 class="text-xl uppercase font-bold mb-6 flex justify-between items-center">Delivery details</h2>
 
+<form action="<%= order_path(@order.uid) %>" method="patch">
+  <div class="mb-4">
+    <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+    <input value="<%= @order.name %>" type="text" id="name" name="name" class="mt-1 p-4 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+  </div>
+  <div class="mb-4">
+    <label for="street" class="block text-sm font-medium text-gray-700">Street</label>
+    <input value="<%= @order.street %>" type="text" id="street" name="street" class="mt-1 p-4 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+  </div>
+  <div class="mb-4">
+    <label for="city" class="block text-sm font-medium text-gray-700">City</label>
+    <input value="<%= @order.city %>" type="text" id="city" name="city" class="mt-1 p-4 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+  </div>
+  <div class="mb-4">
+    <label for="zip_code" class="block text-sm font-medium text-gray-700">Zip Code</label>
+    <input value="<%= @order.zip_code %>" type="text" id="zip_code" name="zip_code" class="mt-1 p-4 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+  </div>
+  <div class="mb-4">
+    <label for="phone" class="block text-sm font-medium text-gray-700">Phone</label>
+    <input value="<%= @order.phone %>" type="text" id="phone" name="phone" class="mt-1 p-4 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+  </div>
+  <div class="mb-4">
+    <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+    <input value="<%= @order.email %>" type="email" id="email" name="email" class="mt-1 p-4   block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+  </div>
+
+  <button type="submit" class="bg-teal-400 hover:bg-teal-500 transition-colors text-white px-4 py-2 rounded-full font-bold text-sm uppercase tracking-wide">Update</button>
+  
+  
+</form>
+
+  </div>
+
+  <aside>
+    <div class="bg-white p-8 rounded-lg shadow-lg sticky top-0">
+        <h2 class="text-xl uppercase font-bold mb-6 flex justify-between items-center">Basket <span class="text-sm text-gray-500">(<%= pluralize(@order.order_items.count, "Product") %>)</span></h2>
+        <ul class="*:py-4 divide-y divide-gray-200 -mx-2">
+            <% @order.order_items.each do |item| %>
+            <li class="flex justify-between items-center px-2">
+                <span class="text-sm"><%= item.product.name %></span>
+                <span class="text-sm">&times; <%= item.quantity %></span>
+            </li>
+            <% end %>
+        </ul>
+    </div>
+</aside>
+</main>

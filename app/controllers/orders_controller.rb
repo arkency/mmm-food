@@ -12,15 +12,12 @@ class OrdersController < ApplicationController
 
   def show
     @order = Order.find_by(uid: params[:uid])
-    puts "================================================"
-    puts "================================================"
-    puts "================================================"
-    puts "================================================"
-    puts "Order: #{params}"
-    puts "================================================"
-    puts "================================================"
-    puts "================================================"
-    puts "================================================"
+  end
+
+  def update
+    @order = Order.find_by(uid: params[:uid])
+    @order.update(params.permit(:name, :street, :city, :zip_code, :phone, :email))
+    redirect_to order_path(@order.uid)
   end
 
   def clear

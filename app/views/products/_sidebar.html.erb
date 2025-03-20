@@ -1,0 +1,17 @@
+<aside>
+    <div class="bg-white p-8 rounded-lg shadow-lg sticky top-0">
+        <h2 class="text-xl uppercase font-bold mb-6 flex justify-between items-center">Basket <span class="text-sm text-gray-500">(<%= pluralize(@order.order_items.count, "Product") %>)</span></h2>
+        <ul class="*:py-4 divide-y divide-gray-200 -mx-2">
+            <% @order.order_items.each do |item| %>
+            <li class="flex justify-between items-center px-2">
+                <span class="text-sm"><%= item.product.name %></span>
+                <span class="text-sm">&times; <%= item.quantity %></span>
+            </li>
+            <% end %>
+        </ul>
+        <div class="mt-6 flex justify-between items-center">
+            <a href="<%= orders_clear_path	%>" class=" text-gray-500"><i class="fa-solid fa-trash"></i></a>
+            <a href="/orders" class="bg-teal-400 hover:bg-teal-500 transition-colors text-white px-4 py-2 rounded-full font-bold text-sm uppercase tracking-wide">Go to Checkout &rarr;</a>
+        </div>
+    </div>
+</aside>

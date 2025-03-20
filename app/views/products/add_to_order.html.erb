@@ -1,0 +1,9 @@
+<h1>Add to Order</h1>
+<p>
+  <%= @product.name %>
+</p>
+
+<%= form_with  url: add_item_order_path, method: :post do |form| %>
+    <%= form.hidden_field :product_id, value: @product.id %>
+    <%= form.submit "Add to Order" %>
+<% end %>

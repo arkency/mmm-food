@@ -1,0 +1,7 @@
+<h1>Restaurant</h1>
+
+<ul>
+  <% @orders.each do |order| %>
+    <li><%= order.id %> <%= order.status %> <%= order.created_at %> <%= order.updated_at %>   <%= order.order_items.count %></li>
+  <% end %>
+</ul>

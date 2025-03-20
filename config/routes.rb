@@ -1,6 +1,23 @@
 Rails.application.routes.draw do
   root "products#index"
 
+  resources :products do
+    member do
+      get "add-to-order"
+    end
+  end
+
+  get "orders/clear" => "orders#clear"
+
+  resources :orders do
+    member do
+      post "add-item"
+    end
+  end
+
+
+  get "restaurant" => "restaurant#index"
+
   resources :products
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

@@ -1,6 +1,11 @@
 class ProductsController < ApplicationController
   def index
     @products = Product.all
+    @order = current_order
+  end
+
+  def add_to_order
+    @product = Product.find(params[:id])
   end
 
   def new

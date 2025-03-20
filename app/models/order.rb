@@ -1,6 +1,7 @@
 class Order < ApplicationRecord
   has_many :order_items
   has_many :products, through: :order_items
+  before_create :set_uid
 
   enum :status, {
     created: "created",
@@ -13,4 +14,10 @@ class Order < ApplicationRecord
   }, default: :created
 
   validates :status, presence: true
+
+  private
+
+  def set_uid
+    self.uid ||= SecureRandom.uuid
+  end
 end

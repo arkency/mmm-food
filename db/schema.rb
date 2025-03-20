@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_20_165324) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_20_212327) do
   create_table "order_items", force: :cascade do |t|
     t.integer "order_id", null: false
     t.integer "product_id", null: false
@@ -25,6 +25,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_20_165324) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "status"
+    t.string "uid"
+    t.index ["uid"], name: "index_orders_on_uid", unique: true
   end
 
   create_table "products", force: :cascade do |t|

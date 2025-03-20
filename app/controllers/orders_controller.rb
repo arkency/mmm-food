@@ -8,18 +8,30 @@ class OrdersController < ApplicationController
   end
 
   def index
-    @order = current_order
+  end
+
+  def show
+    @order = Order.find_by(uid: params[:uid])
+    puts "================================================"
+    puts "================================================"
+    puts "================================================"
+    puts "================================================"
+    puts "Order: #{params}"
+    puts "================================================"
+    puts "================================================"
+    puts "================================================"
+    puts "================================================"
   end
 
   def clear
-    session[:order_id] = nil
+    session[:order_uid] = nil
     redirect_to products_path
   end
 
   def current_order
-    if session[:order_id].present?
+    if session[:order_uid].present?
       begin
-        Order.find(session[:order_id])
+        Order.find_by(uid: session[:order_uid])
       rescue ActiveRecord::RecordNotFound
         create_new_order
       end
@@ -27,13 +39,13 @@ class OrdersController < ApplicationController
       create_new_order
     end
 
-    Order.find(session[:order_id])
+    Order.find_by(uid: session[:order_uid])
   end
 
   private
 
   def create_new_order
     order = Order.create(status: :created)
-    session[:order_id] = order.id
+    session[:order_uid] = order.uid
   end
 end

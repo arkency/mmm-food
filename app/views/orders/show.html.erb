@@ -1,0 +1,7 @@
+<h1>Order</h1>
+
+<%= @order.order_items.each do |item| %>
+  <%= item.product.name %>
+  <%= item.quantity %>
+<% end %>
+

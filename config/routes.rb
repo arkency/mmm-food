@@ -9,11 +9,14 @@ Rails.application.routes.draw do
 
   get "orders/clear" => "orders#clear"
 
+  get "orders/:uid" => "orders#show"
+
   resources :orders do
     member do
       post "add-item"
     end
   end
+
 
 
   get "restaurant" => "restaurant#index"

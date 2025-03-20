@@ -7,14 +7,14 @@ class ApplicationController < ActionController::Base
     return @current_order if defined?(@current_order)
 
     # Sprawdź, czy istnieje zapisane ID zamówienia w sesji
-    if session[:order_id]
-      @current_order = Order.find_by(id: session[:order_id])
+    if session[:order_uid]
+      @current_order = Order.find_by(uid: session[:order_uid])
     end
 
     # Jeśli nie znaleziono zamówienia, utwórz nowe
     if @current_order.nil?
       @current_order = Order.create(status: :created)
-      session[:order_id] = @current_order.id
+      session[:order_uid] = @current_order.uid
     end
 
     @current_order

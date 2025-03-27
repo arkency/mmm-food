@@ -1,44 +1,12 @@
 <main class="grid grid-cols-[1fr_20rem] my-10 gap-8">
 
-<div>
-<ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 ">
+<div class="@container">
+<ul class="grid grid-cols-1 gap-4 @md:grid-cols-2 @lg:grid-cols-3 ">
   <% @products.each do |product| %>
     <li>
       <%= render "product", product: product %>
     </li>
-    <li>
-      <%= render "product", product: product %>
-    </li>
-    <li>
-      <%= render "product", product: product %>
-    </li>
-    <li>
-      <%= render "product", product: product %>
-    </li>
-    <li>
-      <%= render "product", product: product %>
-    </li>
-    <li>
-      <%= render "product", product: product %>
-    </li>
-    <li>
-      <%= render "product", product: product %>
-    </li>
-    <li>
-      <%= render "product", product: product %>
-    </li>
-    <li>
-      <%= render "product", product: product %>
-    </li>
-    <li>
-      <%= render "product", product: product %>
-    </li>
-    <li>
-      <%= render "product", product: product %>
-    </li>
-    <li>
-      <%= render "product", product: product %>
-    </li>
+
   <% end %>
 </ul>
 </div>

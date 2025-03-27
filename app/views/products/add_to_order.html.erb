@@ -4,6 +4,12 @@
 </p>
 
 <%= form_with  url: add_item_order_path, method: :post do |form| %>
+    <%= form.label :quantity, "Quantity" %>
+    <%= form.number_field :quantity, value: 1, min: 1 %>
+
     <%= form.hidden_field :product_id, value: @product.id %>
     <%= form.submit "Add to Order" %>
+
 <% end %>
+
+<%= link_to "Back to Products", products_path %>

@@ -1,7 +1,7 @@
 class OrdersController < ApplicationController
   def add_item
     @order = current_order
-    @order_item = @order.order_items.new(product_id: params[:product_id], quantity: 1)
+    @order_item = @order.order_items.new(product_id: params[:product_id], quantity: params[:quantity])
     @order.order_items << @order_item
     @order.save
     redirect_to products_path

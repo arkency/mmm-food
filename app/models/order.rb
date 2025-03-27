@@ -15,6 +15,14 @@ class Order < ApplicationRecord
 
   validates :status, presence: true
 
+  def total_price
+    order_items.sum { |item| item.product.price * item.quantity }
+  end
+
+  def total_quantity
+    order_items.sum { |item| item.quantity }
+  end
+
   private
 
   def set_uid

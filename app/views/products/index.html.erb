@@ -1,7 +1,7 @@
 <main class="grid grid-cols-[1fr_20rem] my-10 gap-8">
 
 <div class="@container">
-<ul class="grid grid-cols-1 gap-4 @md:grid-cols-2 @lg:grid-cols-3 ">
+<ul class="grid grid-cols-1 gap-4 @md:grid-cols-2 @[46rem]:grid-cols-3 ">
   <% @products.each do |product| %>
     <li>
       <%= render "product", product: product %>

@@ -11,7 +11,7 @@
 
 puts "Seeding 50 food products..."
 
-Product.create!([
+products_data = [
   { name: "Spaghetti Bolognese", price: 12.50 },
   { name: "Margherita Pizza", price: 10.00 },
   { name: "Classic Burger", price: 9.50 },
@@ -62,6 +62,25 @@ Product.create!([
   { name: "Egg Salad Sandwich", price: 5.90 },
   { name: "Meatball Sub", price: 8.10 },
   { name: "Tofu Teriyaki", price: 9.00 }
-])
+]
+
+
+
+products_data.each do |product_data|
+  filename = "#{product_data[:name].parameterize}.png"
+
+  product = Product.create!(
+    name: product_data[:name],
+    price: product_data[:price]
+  )
+
+  if File.exist?(Rails.root.join('app', 'assets', 'images', 'seeds', filename))
+    product.image.attach(
+      io: File.open(Rails.root.join('app', 'assets', 'images', 'seeds', filename)),
+      filename: filename
+    )
+    puts "✅ Image attached for #{product_data[:name]}"
+  end
+end
 
 puts "Seed complete! #{Product.count} products now in the database."

@@ -1,13 +1,15 @@
-<div class="flex flex-col justify-between items-center bg-white p-8 rounded-xl gap-4">
+<div class="flex flex-col justify-between items-center bg-white p-4 rounded-xl gap-4 shadow-xl shadow-gray-200/50">
+   
+   <div class="w-full aspect-square rounded-md overflow-hidden bg-gray-100">
     <% if product.image.attached? %>
       <%= image_tag product.image, class: "w-full h-full object-cover" %>
     <% else %>
       <%= image_tag "default_product.png", class: "w-full h-full object-cover" %>
     <% end %>
-
+   </div>
 
   <p class="text-lg font-extrabold"><%= product.name %></p>
-  <p class="flex justify-between gap-4 w-full items-center">
+  <p class="flex justify-between gap-4 w-full items-center px-2">
     <span class="text-lg font-extrabold"><%= product.price %> PLN</span>
   <a href="<%= add_to_order_product_path(product) %>" class=" bg-teal-400 hover:bg-teal-500 transition-colors text-white px-4 py-2 rounded-full font-bold text-sm uppercase tracking-wide">Order</a>
 

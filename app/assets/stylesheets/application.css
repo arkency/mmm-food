@@ -9,6 +9,11 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
- @import url("https://use.typekit.net/jsa1xez.css"); 
+@import url("https://use.typekit.net/jsa1xez.css");
 
-
+@layer base {
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 1;
+  }
+}

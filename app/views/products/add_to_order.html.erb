@@ -1,15 +1,27 @@
-<h1>Add to Order</h1>
-<p>
-  <%= @product.name %>
-</p>
+<div class="flex flex-col justify-between items-center gap-12 w-full py-12">
+<h1 class="sr-only">Add to Order</h1>
 
-<%= form_with  url: add_item_order_path, method: :post do |form| %>
-    <%= form.label :quantity, "Quantity" %>
-    <%= form.number_field :quantity, value: 1, min: 1 %>
+
+<div class="flex flex-col justify-between items-center bg-white p-4 rounded-xl gap-4 max-w-sm mx-auto w-full">
+  <div class="w-full h-48 rounded-md overflow-hidden">
+<% if @product.image.attached? %>
+  <%= image_tag @product.image, class: "w-full h-full object-cover" %>
+<% else %>
+  <%= image_tag "default_product.png", class: "w-full h-full object-cover" %>
+<% end %>
+</div>
+<p class="text-lg font-extrabold flex justify-between items-center w-full"><span><%= @product.name %></span> <span><%= @product.price %> PLN</span></p>
+
+<%= form_with  url: add_item_order_path, method: :post, class: "w-full" do |form|  %>
+
 
     <%= form.hidden_field :product_id, value: @product.id %>
-    <%= form.submit "Add to Order" %>
+<div class="flex justify-between items-center w-full gap-4">
+    <%= form.number_field :quantity, value: 1, min: 1, class: "w-14 font-bold text-lg text-center bg-teal-100/50 p-2 rounded-md" %>
 
+    <%= form.submit "Add to Order", class: "bg-teal-400 hover:bg-teal-500 transition-colors text-white px-4 py-2 rounded-full font-bold text-sm uppercase tracking-wide" %>
+</div>
 <% end %>
-
-<%= link_to "Back to Products", products_path %>
+</div>
+  <%= link_to "Back to Products", "/" %>
+</div>

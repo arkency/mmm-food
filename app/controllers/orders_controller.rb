@@ -15,8 +15,14 @@ class OrdersController < ApplicationController
   end
 
   def update
-    @order = Order.find_by(uid: params[:uid])
+    @order = Order.find_by(uid: params[:id])
     @order.update(params.permit(:name, :street, :city, :zip_code, :phone, :email))
+    redirect_to order_path(@order.uid)
+  end
+
+  def order
+    @order = Order.find_by(uid: params[:uid])
+    @order.update(status: :pending_payment)
     redirect_to order_path(@order.uid)
   end
 

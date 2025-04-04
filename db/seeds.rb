@@ -64,7 +64,7 @@ products_data = [
   { name: "Tofu Teriyaki", price: 9.00 }
 ]
 
-
+products = []
 
 products_data.each do |product_data|
   filename = "#{product_data[:name].parameterize}.png"
@@ -73,6 +73,7 @@ products_data.each do |product_data|
     name: product_data[:name],
     price: product_data[:price]
   )
+  products << product
 
   if File.exist?(Rails.root.join('app', 'assets', 'images', 'seeds', filename))
     product.image.attach(
@@ -80,6 +81,29 @@ products_data.each do |product_data|
       filename: filename
     )
     puts "✅ Image attached for #{product_data[:name]}"
+  end
+end
+
+
+150.times do
+  order = Order.create!(
+    status: %w[created paid delivered cancelled preparing out_for_delivery].sample,
+    uid: SecureRandom.uuid,
+    phone: Faker::PhoneNumber.cell_phone,
+    email: Faker::Internet.email,
+    street: Faker::Address.street_address,
+    city: Faker::Address.city,
+    zip_code: Faker::Address.zip_code,
+    country: Faker::Address.country,
+    name: Faker::Name.name
+  )
+
+  products.sample(rand(1..5)).each do |product|
+    OrderItem.create!(
+      order: order,
+      product: product,
+      quantity: rand(1..4)
+    )
   end
 end
 

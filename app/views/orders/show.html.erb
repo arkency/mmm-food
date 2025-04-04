@@ -54,5 +54,7 @@
         </div>
         <%= button_to "Order", order_path(@order.uid), method: :post, class: "bg-teal-400 hover:bg-teal-500 transition-colors text-white px-4 py-2 rounded-full font-bold text-sm uppercase tracking-wide" %>
     </div>
-</aside>
+  </aside>
+
+  <%= button_to "Pay", pay_order_path(@order.uid), method: :post, class: "bg-teal-400 hover:bg-teal-500 transition-colors text-white px-4 py-2 rounded-full font-bold text-sm uppercase tracking-wide" %>
 </main>

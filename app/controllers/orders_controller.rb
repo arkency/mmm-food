@@ -26,6 +26,12 @@ class OrdersController < ApplicationController
     redirect_to order_path(@order.uid)
   end
 
+  def pay
+    @order = Order.find_by(uid: params[:id])
+    @order.update(status: :paid)
+    redirect_to order_path(@order.uid)
+  end
+
   def clear
     session[:order_uid] = nil
     redirect_to products_path

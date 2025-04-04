@@ -8,28 +8,22 @@
   <div class="bg-white p-8 rounded-lg shadow-lg">
     <h2 class="text-xl uppercase font-bold mb-6 flex justify-between items-center">Delivery details</h2>
     <div class="mb-4">
-      <%= form.label :name, class: "block text-sm font-medium text-gray-700" %>
-      <input required value="<%= order.name %>" type="text" id="name" name="name" class="mt-1 p-4 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+      <%= render InputComponent.new(label: "Name", name: "name", value: order.name, placeholder: "Name") %>
     </div>
     <div class="mb-4">
-      <label for="street" class="block text-sm font-medium text-gray-700">Street</label>
-      <input required value="<%= order.street %>" type="text" id="street" name="street" class="mt-1 p-4 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+      <%= render InputComponent.new(label: "Street", name: "street", value: order.street, placeholder: "Street") %>
     </div>
     <div class="mb-4">
-      <label for="city" class="block text-sm font-medium text-gray-700">City</label>
-      <input required value="<%= order.city %>" type="text" id="city" name="city" class="mt-1 p-4 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+      <%= render InputComponent.new(label: "City", name: "city", value: order.city, placeholder: "City") %>
     </div>
     <div class="mb-4">
-      <label for="zip_code" class="block text-sm font-medium text-gray-700">Zip Code</label>
-      <input required value="<%= order.zip_code %>" type="text" id="zip_code" name="zip_code" class="mt-1 p-4 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+      <%= render InputComponent.new(label: "Zip Code", name: "zip_code", value: order.zip_code, placeholder: "Zip Code") %>
     </div>
     <div class="mb-4">
-      <label for="phone" class="block text-sm font-medium text-gray-700">Phone</label>
-      <input required value="<%= order.phone %>" type="text" id="phone" name="phone" class="mt-1 p-4 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+      <%= render InputComponent.new(label: "Phone", name: "phone", value: order.phone, placeholder: "Phone") %>
     </div>
     <div class="mb-4">
-      <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-      <input required value="<%= order.email %>" type="email" id="email" name="email" class="mt-1 p-4   block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+      <%= render InputComponent.new(label: "Email", name: "email", value: order.email, placeholder: "Email") %>
     </div>
   </div>
   <%= render ButtonComponent.new(type: "submit", css: "w-full mt-12") do %>

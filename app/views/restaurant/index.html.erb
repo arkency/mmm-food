@@ -5,3 +5,8 @@
     <li><%= order.id %> <%= order.status %> <%= order.created_at %> <%= order.updated_at %>   <%= order.order_items.count %></li>
   <% end %>
 </ul>
+
+<h2>Total income today:</h2>
+<p>
+  <%= @total_income_today %>
+</p>

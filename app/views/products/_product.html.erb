@@ -2,9 +2,9 @@
    
    <div class="w-full aspect-square rounded-md overflow-hidden bg-gray-100">
     <% if product.image.attached? %>
-      <%= image_tag product.image, class: "w-full h-full object-cover" %>
+      <%= image_tag product.image, class: "w-full h-full object-cover", alt: product.name, loading: "lazy" %>
     <% else %>
-      <%= image_tag "default_product.png", class: "w-full h-full object-cover" %>
+      <%= image_tag "default_product.png", class: "w-full h-full object-cover", alt: product.name, loading: "lazy" %>
     <% end %>
    </div>
 

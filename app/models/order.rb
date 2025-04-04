@@ -3,6 +3,8 @@ class Order < ApplicationRecord
   has_many :products, through: :order_items
   before_create :set_uid
 
+  scope :billed, -> { where.not(status: %i[created pending_payment cancelled]) }
+
   enum :status, {
     created: "created",
     pending_payment: "pending_payment",

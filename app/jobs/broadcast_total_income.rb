@@ -5,8 +5,8 @@ class BroadcastTotalIncome < ApplicationJob
   queue_as :default
 
   def perform
-    total_income_today = Order.where("orders.created_at >= ?", Time.zone.now.beginning_of_day)
-                              .where(status: "paid")
+    total_income_today = Order.billed
+                              .where("orders.created_at >= ?", Time.zone.now.beginning_of_day)
                               .joins(:order_items)
                               .joins(:products)
                               .sum("products.price * order_items.quantity")

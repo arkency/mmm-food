@@ -29,6 +29,7 @@ class OrdersController < ApplicationController
   def pay
     @order = Order.find_by(uid: params[:id])
     @order.update(status: :paid)
+    BroadcastTotalIncome.perform_later
     redirect_to order_path(@order.uid)
   end
 

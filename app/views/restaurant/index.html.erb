@@ -1,13 +1,43 @@
 <%= turbo_stream_from :restaurant %>
 
-<h1>Total income today:</h1>
+<h1 >Total income today:</h1>
 <p id="total_income_today">
   <%= @total_income_today %>
 </p>
 
+<ul class="grid grid-cols-3 gap-4 @md:grid-cols-2 @[46rem]:grid-cols-3">
+  <div class="flex flex-col justify-between items-center bg-white p-4 rounded-xl shadow-xl shadow-gray-200/50">
+    To prepare
+    <% @to_do.each do |order| %>
+      <li>
+        <%= render "order", order: %>
+      </li>
+    <% end %>
+
+  </div>
+  <div class="flex flex-col justify-between items-center bg-white p-4 rounded-xl shadow-xl shadow-gray-200/50">
+    Preparing
+    <% @preparing.each do |order| %>
+      <li>
+        <%= render "order", order: %>
+      </li>
+    <% end %>
+  </div>
+  <div class="flex flex-col justify-between items-center bg-white p-4 rounded-xl shadow-xl shadow-gray-200/50">
+    Done
+    <% @done.each do |order| %>
+      <li>
+        <%= render "order", order: %>
+      </li>
+    <% end %>
+  </div>
+</ul>
+
+
+<!-- all orders for pagination? -->
 <ul>
   <% @orders.each do |order| %>
-    <li><%= order.id %> <%= order.status %> <%= order.created_at %> <%= order.updated_at %>   <%= order.order_items.count %></li>
+    <li><%= order.id %> <%= order.status %> <%= order.order_items.count %></li>
   <% end %>
 </ul>
 

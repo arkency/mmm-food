@@ -6,5 +6,9 @@ class RestaurantController < ApplicationController
                                .joins(:order_items)
                                .joins(:products)
                                 .sum("products.price * order_items.quantity")
+    orders = Order.includes(:order_items).includes(:products)
+    @to_do = orders.where(status: "paid")
+    @preparing = orders.where(status: "preparing")
+    @done = orders.where(status: "out_for_delivery")
   end
 end

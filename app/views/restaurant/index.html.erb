@@ -1,5 +1,9 @@
 <%= turbo_stream_from :restaurant %>
-<h1>Restaurant</h1>
+
+<h1>Total income today:</h1>
+<p id="total_income_today">
+  <%= @total_income_today %>
+</p>
 
 <ul>
   <% @orders.each do |order| %>
@@ -7,9 +11,3 @@
   <% end %>
 </ul>
 
-<div id="total_income_today">
-  <h2>Total income today:</h2>
-  <p>
-    <%= @total_income_today %>
-  </p>
-</div>

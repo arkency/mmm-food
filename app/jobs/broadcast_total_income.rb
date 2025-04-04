@@ -15,10 +15,7 @@ class BroadcastTotalIncome < ApplicationJob
       "restaurant",
       target: "total_income_today",
       content: <<~HTML
-        <div id="total_income_today">
-          <h2>Total income today:</h2>
-          <p>#{total_income_today}</p>
-        </div>
+        <p id="total_income_today>#{total_income_today}</p>
       HTML
     )
   end

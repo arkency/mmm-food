@@ -35,11 +35,25 @@
   </div>
 </ul>
 
+<div class="py-4">
+  <h3 class="text-xl font-bold mb-2">Order history</h3>
 
-<!-- all orders for pagination? -->
-<ul>
-  <% @orders.each do |order| %>
-    <li><%= order.id %> <%= order.status %> <%= order.order_items.count %></li>
-  <% end %>
-</ul>
-
+  <table class="table-auto w-full text-left border-separate border-spacing-y-1">
+    <thead>
+    <tr class="text-sm font-semibold text-gray-700">
+      <th class="px-2 py-1">Id</th>
+      <th class="px-2 py-1">Status</th>
+      <th class="px-2 py-1">Items</th>
+    </tr>
+    </thead>
+    <tbody>
+    <% @orders.each do |order| %>
+      <tr class="bg-white rounded shadow-sm">
+        <td class="px-2 py-1 font-medium"><%= order.id %></td>
+        <td class="px-2 py-1"><%= order.status %></td>
+        <td class="px-2 py-1"><%= order.order_items.count %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

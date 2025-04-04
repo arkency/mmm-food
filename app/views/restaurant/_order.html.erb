@@ -2,10 +2,10 @@
   <p class="text-lg font-extrabold">Ordered to: <%= order.city %>, <%= order.street %></p>
   <p class="text-lg font-extrabold">Dishes:</p>
   <ul class="list-disc list-inside pl-8">
-  <% order.order_items.each do |order_item| %>
-    <li class="text-lg font-extrabold">
-      <%= order_item.product.name %> x <%= order_item.quantity %>
-    </li>
-  <% end %>
+    <% order.order_items.each do |order_item| %>
+      <li class="text-lg font-extrabold">
+        <%= order_item.product.name %> x <%= order_item.quantity %>
+      </li>
+    <% end %>
   </ul>
 </div>

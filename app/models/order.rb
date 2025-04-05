@@ -26,6 +26,21 @@ class Order < ApplicationRecord
     order_items.sum { |item| item.quantity }
   end
 
+  def advance_order!
+    new_status = next_preparation_status
+    raise "Invalid status transition" unless new_status
+    update!(status: new_status)
+  end
+
+  def next_preparation_status
+    case status.to_sym
+      when :paid
+        :preparing
+      when :preparing
+        :out_for_delivery
+    end
+  end
+
   private
 
   def set_uid

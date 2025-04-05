@@ -12,9 +12,9 @@ class RestaurantController < ApplicationController
     @done = orders.where(status: "out_for_delivery")
   end
 
-  def shift_to_preparing
+  def advance_order
     @order = Order.find(params[:id])
-    @order.update!(status: "preparing")
+    @order.advance_order!
     head :ok
   end
 end

@@ -28,7 +28,7 @@ Rails.application.routes.draw do
 
   resources :restaurant do
     member do
-      patch "shift_to_preparing"
+      patch "advance_order"
     end
   end
 

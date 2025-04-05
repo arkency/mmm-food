@@ -7,6 +7,16 @@ class OrdersController < ApplicationController
     redirect_to products_path
   end
 
+  def remove_item
+    puts "--------------------------------"
+    puts "remove_item"
+    puts "--------------------------------"
+    @order = current_order
+    @order_item = @order.order_items.find(params[:item_id])
+    @order_item.destroy
+    redirect_to products_path
+  end
+
   def index
   end
 

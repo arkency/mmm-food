@@ -12,10 +12,12 @@ Rails.application.routes.draw do
   get "orders/:uid" => "orders#show"
   post "orders/:uid" => "orders#order"
 
+
   resources :orders do
     member do
       post "add-item"
       post "pay"
+      post "remove-item"
     end
   end
 

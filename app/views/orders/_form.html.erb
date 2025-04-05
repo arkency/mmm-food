@@ -27,17 +27,26 @@
     </div>
   </div>
   <%= render ButtonComponent.new(type: "submit", css: "w-full mt-12") do %>
-    Pay & order <%= order.total_price %> PLN
+   Order &amp; pay <%= order.total_price %> PLN
   <% end %>
   </div>
   <aside>
     <div class="bg-white p-8 rounded-lg shadow-lg sticky top-0">
         <h2 class="text-xl uppercase font-bold mb-6 flex justify-between items-center">Basket <span class="text-sm text-gray-500">(<%= pluralize(order.order_items.count, "Product") %>)</span></h2>
-        <ul class="*:py-4 divide-y divide-gray-200 -mx-2">
-            <% order.order_items.each do |item| %>
-            <li class="flex justify-between items-center px-2">
-                <span class="text-sm"><%= item.product.name %></span>
-                <span class="text-sm">&times; <%= item.quantity %></span>
+         <ul class="*:py-4 divide-y divide-gray-200 -mx-2">
+            <% @order.order_items.each do |item| %>
+            <li class="px-2 group">
+                <div class="font-medium mb-2 flex justify-between items-center"><%= item.product.name %>
+                <%= button_to remove_item_order_path(@order), method: :post, params: {item_id: item.id} do %>
+                    <i class="fa-solid text-gray-400 hover:text-red-800 fa-trash !hidden cursor-pointer group-hover:!block"></i>
+                <% end %>
+                </div>
+
+                <div class="flex justify-between items-center gap-2">
+                    <span class="text-xs">(<%= item.product.price %> PLN)</span>
+                    <span class="text-sm ml-auto">&times; <%= item.quantity %></span>
+                    <span class="text-sm"><%= item.product.price * item.quantity %> PLN</span>
+                </div>
             </li>
             <% end %>
         </ul>

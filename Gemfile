@@ -71,3 +71,5 @@ gem "view_component"
 gem "ruby-openai"
 
 gem "devise", "~> 4.9"
+
+gem "pagy", "~> 9.3"

@@ -1,6 +1,6 @@
 class ProductsController < ApplicationController
   def index
-    @products = Product.all
+    @products = params[:search].present? ? Product.where("name LIKE ?", "%#{params[:search]}%") : Product.all
     @order = current_order
   end
 

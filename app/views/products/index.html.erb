@@ -1,6 +1,9 @@
 <main class="grid grid-cols-[1fr_20rem] my-10 gap-8 px-4 ">
 
 <div class="@container ">
+
+<%= render "search" %>
+
 <ul class="grid grid-cols-1 gap-4 @md:grid-cols-2 @[46rem]:grid-cols-3 ">
   <% @products.each do |product| %>
     <li>

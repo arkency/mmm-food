@@ -1,0 +1,10 @@
+<div class="bg-white p-4 rounded-md mb-6">
+    <%= form_with url: products_path, method: :get do |form| %>
+    <div class="flex gap-4">
+    <%= render InputComponent.new(label: "Search", name: "search", value: "", placeholder: "Search for your favorite dish", variant: "inline") %>
+    <%= render ButtonComponent.new(type: "submit", css: "!rounded-md") do %>
+        Search
+    <% end %>
+    </div>
+    <% end %>
+</div>

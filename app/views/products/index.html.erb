@@ -4,6 +4,7 @@
 
 <%= render "search" %>
 
+<% if @products.any? %>
 <ul class="grid grid-cols-1 gap-4 @md:grid-cols-2 @[46rem]:grid-cols-3 ">
   <% @products.each do |product| %>
     <li>
@@ -12,6 +13,9 @@
 
   <% end %>
 </ul>
+<% else %>
+<p>No products found</p>
+<% end %>
 </div>
 <%= render "sidebar" %>
 

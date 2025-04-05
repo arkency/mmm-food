@@ -1,4 +1,6 @@
 class OrdersController < ApplicationController
+  before_action :authenticate_user!, only: [:pay, :order]
+
   def add_item
     @order = current_order
     @order_item = @order.order_items.new(product_id: params[:product_id], quantity: params[:quantity])

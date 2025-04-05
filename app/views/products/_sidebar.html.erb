@@ -1,6 +1,6 @@
 <aside>
     <div class="bg-white p-8 rounded-lg shadow-lg sticky top-0">
-        <h2 class="text-xl uppercase font-bold mb-6 flex justify-between items-center">Basket <span class="text-sm text-gray-500">(<%= pluralize(@order.total_quantity, "Product") %>)</span></h2>
+        <h2 class="text-xl uppercase font-bold mb-6 flex justify-between items-center">Your order <span class="text-sm text-gray-500">(<%= pluralize(@order.total_quantity, "Product") %>)</span></h2>
         <ul class="*:py-4 divide-y divide-gray-200 -mx-2">
             <% @order.order_items.each do |item| %>
             <li class="px-2 group">

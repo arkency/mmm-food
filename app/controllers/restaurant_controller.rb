@@ -1,6 +1,6 @@
 class RestaurantController < ApplicationController
   def index
-    @orders = Order.all
+    @pagy, @records = pagy(Order.all)
     @total_income_today = Order.billed
                                .where("orders.created_at >= ?", Time.zone.now.beginning_of_day)
                                .joins(:order_items)

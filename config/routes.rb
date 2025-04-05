@@ -26,6 +26,12 @@ Rails.application.routes.draw do
 
   get "restaurant" => "restaurant#index"
 
+  resources :restaurant do
+    member do
+      patch "shift_to_preparing"
+    end
+  end
+
   resources :products
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

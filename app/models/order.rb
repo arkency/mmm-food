@@ -30,6 +30,11 @@ class Order < ApplicationRecord
     new_status = next_preparation_status
     raise "Invalid status transition" unless new_status
     update!(status: new_status)
+
+    if new_status == "out_for_delivery"
+      # Order Delivery
+      # Let user know
+    end
   end
 
   def next_preparation_status

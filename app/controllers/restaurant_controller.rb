@@ -10,6 +10,14 @@ class RestaurantController < ApplicationController
     @to_do = orders.where(status: "paid")
     @preparing = orders.where(status: "preparing")
     @done = orders.where(status: "out_for_delivery")
+
+    @daily_income = Order
+      .includes(:order_items)
+      .includes(:products)
+      .where(status: :paid)
+      .where("orders.created_at >= ?", 6.days.ago.beginning_of_day)
+      .group_by_day('orders.created_at')
+      .sum("order_items.quantity * products.price")
   end
 
   def advance_order

@@ -67,7 +67,7 @@ products_data = [
 products = []
 
 products_data.each do |product_data|
-  filename = "#{product_data[:name].parameterize}.png"
+  filename = "#{product_data[:name].parameterize}.avif"
 
   product = Product.create!(
     name: product_data[:name],

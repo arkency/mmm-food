@@ -17,4 +17,8 @@ class RestaurantController < ApplicationController
     @order.advance_order!
     head :ok
   end
+
+  def show_order
+    @order = Order.find(params[:id])
+  end
 end

@@ -26,10 +26,9 @@
 
       <%= button_to advance_order_restaurant_path(order),
                     method: :patch,
-                    class: "bg-teal-400 hover:bg-teal-500 text-white font-bold p-3 rounded-full transition-colors shadow-md",
-                    form: { data: { turbo: true } } do %>
+                    class: "bg-teal-400 hover:bg-teal-500 text-white font-bold p-3 rounded-full transition-colors shadow-md justify-self-end" do %>
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 11-1.414-1.414L14.586 11H4a1 1 0 110-2h10.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 11-1.414-1.414L14.586 11H4a1 1 0 110-2h10.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
         </svg>
       <% end %>
     </div>

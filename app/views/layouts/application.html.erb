@@ -24,11 +24,30 @@
   </head>
 
   <body class="min-h-dvh flex flex-col py-2 bg-gray-100">
-    <header class="max-w-[80rem] w-full px-4 mx-auto py-4">
-      <a href="/">
-      <h1 class="text-4xl font-extrabold "><span class="leading-none border-b-6 tracking-tight border-b-black inline-block">Mmm Food</span></h1>
+  <header class="max-w-[80rem] w-full px-4 mx-auto py-4 flex justify-between items-center">
+    <a href="/">
+      <h1 class="text-4xl font-extrabold">
+        <span class="leading-none border-b-6 tracking-tight border-b-black inline-block">Mmm Food</span>
+      </h1>
     </a>
-    </header>
+
+    <% if user_signed_in? %>
+      <div class="flex items-center gap-4 text-sm">
+      <span class="text-gray-700 font-semibold">
+        👋 <%= current_user.email %>
+      </span>
+        <%= button_to "Logout", destroy_user_session_path, method: :delete,
+                    class: "bg-red-100 hover:bg-red-200 text-red-700 font-bold px-3 py-1 rounded-full transition" %>
+      </div>
+    <% else %>
+      <div class="flex items-center gap-4 text-sm">
+        <%= link_to "Login", new_user_session_path,
+                    class: "bg-teal-100 hover:bg-teal-200 text-teal-700 font-bold px-3 py-1 rounded-full transition" %>
+        <%= link_to "Sign up", new_user_registration_path,
+                    class: "bg-teal-500 hover:bg-teal-600 text-white font-bold px-3 py-1 rounded-full transition" %>
+      </div>
+    <% end %>
+  </header>
     <main class="max-w-[80rem] w-full mx-auto flex-1">
       <%= yield %>
     </main>

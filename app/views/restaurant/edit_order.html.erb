@@ -1,0 +1,26 @@
+<%= form_with model: @order, url: restaurant_adjust_order_path(@order), method: :patch, class: "bg-white p-4 rounded-2xl shadow-sm flex justify-between gap-4 relative border border-gray-200" do |f| %>
+  <div class="space-y-4 w-full">
+
+    <div>
+      <p class="text-sm text-gray-500 font-semibold mb-1">Ordered to:</p>
+      <div class="flex gap-2">
+        <%= f.text_field :city, class: "w-1/2 rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-800 shadow-sm focus:ring-2 focus:ring-teal-400" %>
+        <%= f.text_field :street, class: "w-1/2 rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-800 shadow-sm focus:ring-2 focus:ring-teal-400" %>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-sm text-gray-500 font-semibold mb-1">Dishes:</p>
+      <div class="space-y-2">
+        <%= f.fields_for :order_items do |order_items_form| %>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-semibold w-1/2"><%= order_items_form.object.product.name %></span>
+            <%= order_items_form.number_field :quantity, class: "w-1/2 rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-800 shadow-sm focus:ring-2 focus:ring-teal-400", min: 0 %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <%= f.submit "Save", class: "bg-teal-400 hover:bg-teal-500 text-white font-bold py-3 px-8 rounded-md transition-colors shadow-md" %>
+  </div>
+<% end %>

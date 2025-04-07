@@ -1,5 +1,4 @@
-<div class="bg-white p-4 rounded-2xl shadow-sm flex flex-col justify-between gap-4 relative border border-gray-200">
-<h2 class="text-lg font-bold text-gray-800 mb-4">Order <%= @order.id %></h2>
+<div class="bg-white p-4 rounded-2xl shadow-sm flex justify-between gap-4 relative border border-gray-200">
   <div class="space-y-2">
     <p class="text-sm text-gray-500 font-semibold">Ordered to:</p>
     <p class="text-base font-bold text-gray-800 leading-tight"><%= @order.city %>, <%= @order.street %></p>
@@ -12,5 +11,11 @@
         <% end %>
       </ul>
     </div>
+  </div>
+  <div class="p-2">
+    <%= link_to restaurant_edit_order_path(@order),
+                class: "bg-teal-400 hover:bg-teal-500 text-white font-bold py-3 px-8 transition-colors shadow-md" do %>
+    Edit
+    <% end %>
   </div>
 </div>

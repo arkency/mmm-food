@@ -26,6 +26,16 @@ class RestaurantController < ApplicationController
     head :ok
   end
 
+  def edit_order
+    @order = Order.includes(:order_items).includes(:products).find(params[:id])
+  end
+
+  def adjust_order
+    @order = Order.find(params[:id])
+    @order.update(params.expect(order: [:street, :city, order_items_attributes: [[:id, :quantity]]]))
+    redirect_to restaurant_show_order_path(@order.id)
+  end
+
   def show_order
     @order = Order.find(params[:id])
   end

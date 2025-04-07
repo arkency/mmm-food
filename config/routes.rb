@@ -26,6 +26,8 @@ Rails.application.routes.draw do
 
   get "restaurant" => "restaurant#index"
   get "restaurant/show_order/:id" => "restaurant#show_order", as: :restaurant_show_order
+  get "restaurant/edit_order/:id" => "restaurant#edit_order", as: :restaurant_edit_order
+  patch "restaurant/adjust_order/:id" => "restaurant#adjust_order", as: :restaurant_adjust_order
 
   resources :restaurant do
     member do

@@ -11,13 +11,12 @@
 
     <div>
       <p class="text-sm text-gray-500 font-semibold mb-1">Dishes:</p>
-      <div class="space-y-2">
-        <%= f.fields_for :order_items do |order_items_form| %>
-          <div class="flex items-center gap-2">
-            <span class="text-sm font-semibold w-1/2"><%= order_items_form.object.product.name %></span>
-            <%= order_items_form.number_field :quantity, class: "w-1/2 rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-800 shadow-sm focus:ring-2 focus:ring-teal-400", min: 0 %>
-          </div>
-        <% end %>
+      <div>
+        <ul class="list-disc list-inside text-sm text-gray-800 space-y-1 pl-2">
+          <% @order.order_items.each do |item| %>
+            <li><span class="font-semibold"><%= item.product.name %></span> x <%= item.quantity %></li>
+          <% end %>
+        </ul>
       </div>
     </div>
 

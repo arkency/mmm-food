@@ -68,14 +68,16 @@
     </tbody>
   </table>
   <% if @pagy.pages > 1 %>
-    <nav class="flex justify-center gap-2 mt-6">
+  <div class="flex justify-center">
+    <nav class="flex gap-2 p-3 border border-gray-200 rounded-full mt-6 bg-white">
       <% (1..@pagy.pages).each do |page| %>
         <% if page == @pagy.page %>
-          <span class="bg-teal-500 text-white font-bold px-4 py-2 rounded-full text-sm border border-teal-300"><%= page %></span>
+          <span class=" font-bold flex size-8 items-center justify-center hover:text-gray-800 rounded-full bg-gray-100 text-gray-600 "><%= page %></span>
         <% else %>
-          <%= link_to page, url_for(page: page), class: "bg-white text-teal-600 border border-teal-300 hover:bg-teal-500 hover:text-white px-4 py-2 rounded-full text-sm font-bold transition-colors" %>
+          <%= link_to page, url_for(page: page), class: "  flex size-8 items-center justify-center rounded-full text-gray-400 hover:text-gray-800 " %>
         <% end %>
       <% end %>
     </nav>
+  </div>
   <% end %>
 </div>

@@ -4,7 +4,7 @@
     <% if product.image.attached? %>
       <%= image_tag product.image, class: "w-full h-full object-cover", alt: product.name, loading: "lazy" %>
     <% else %>
-      <%= image_tag "default_product.png", class: "w-full h-full object-cover", alt: product.name, loading: "lazy" %>
+      <p>No image</p>
     <% end %>
    </div>
 

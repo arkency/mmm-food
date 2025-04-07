@@ -5,7 +5,7 @@
 <%= render "search" %>
 
 <% if @products.any? %>
-<ul class="grid grid-cols-1 gap-4 @md:grid-cols-2 @[46rem]:grid-cols-3 ">
+<ul class="grid grid-cols-1 gap-4 @md:grid-cols-2 @[46rem]:grid-cols-3">
   <% @products.each do |product| %>
     <li>
       <%= render "product", product: product %>

@@ -1,5 +1,5 @@
 class OrdersController < ApplicationController
-  before_action :authenticate_user!, only: [:pay, :order]
+  before_action :authenticate_user!
 
   def add_item
     @order = current_order

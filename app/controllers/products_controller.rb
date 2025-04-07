@@ -1,4 +1,6 @@
 class ProductsController < ApplicationController
+  before_action :authenticate_user!
+  
   def index
     @products = params[:search].present? ? Product.where("name LIKE ?", "%#{params[:search]}%") : Product.all
     @order = current_order

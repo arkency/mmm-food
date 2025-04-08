@@ -34,7 +34,7 @@ class OrdersController < ApplicationController
   def order
     @order = Order.find_by(uid: params[:uid])
     @order.update(params.permit(:name, :street, :city, :zip_code, :phone, :email).merge(status: :pending_payment))
-    SimulatePaymentJob.set(wait: 5.seconds).perform_later(@order.id, "paid")
+    SimulateOrderProcessJob.set(wait: 5.seconds).perform_later(@order.id, "paid")
     redirect_to order_path(@order.uid)
   end
 

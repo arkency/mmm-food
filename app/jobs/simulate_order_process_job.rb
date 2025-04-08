@@ -1,4 +1,4 @@
-class SimulatePaymentJob < ApplicationJob
+class SimulateOrderProcessJob < ApplicationJob
   queue_as :default
 
   def perform(order_id, status)

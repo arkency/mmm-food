@@ -3,6 +3,7 @@ class ProductsController < ApplicationController
   
   def index
     @products = params[:search].present? ? Product.where("name LIKE ?", "%#{params[:search]}%") : Product.all
+    @favourite_products = current_user.favourite_products.pluck(:product_id)
     @order = current_order
   end
 

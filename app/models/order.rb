@@ -34,9 +34,8 @@ class Order < ApplicationRecord
     raise "Invalid status transition" unless new_status
     update!(status: new_status)
 
-    if new_status == "ready_for_pick_up"
-      # Order Delivery
-      # Let user know
+    if new_status == :out_for_delivery
+      SimulateOrderProcessJob.set(wait: 5.seconds).perform_later(id, "delivered")
     end
   end
 

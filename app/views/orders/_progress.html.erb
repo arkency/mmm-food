@@ -1,0 +1,27 @@
+<div class="size-80 bg-gray-50 mb-12 border border-gray-300 rounded-full flex items-center justify-center text-[10rem] mx-auto">
+<%= status_icon(status) %>
+    </div>
+
+
+<div class="grid grid-cols-6 gap-4 text-balance text-center">
+    <% all_statuses = Order.statuses.keys.reject { |s| s.in?(%w[created cancelled]) } %>
+    <% current_status_index = all_statuses.index(status) %>
+
+    <% current_status_index ||= -1 %>
+
+    <% all_statuses.each_with_index do |status_key, index| %>
+        <% is_done = index < current_status_index %>
+        <% is_active = index == current_status_index %>
+        <% icon_style= is_done ? "opacity-80 border border-gray-300" : is_active ? " border border-gray-400" : "grayscale opacity-40" %>
+        <% text_style = is_done ? "text-gray-700" : is_active ? "text-gray-900 font-bold" : "text-gray-400" %>
+
+        <div class="flex flex-col items-center gap-2">
+            <div class="text-2xl size-10 rounded-full flex items-center justify-center bg-gray-100 <%= icon_style %>">
+                <%= status_icon(status_key) %>
+            </div>
+            <p class="text-sm  <%= text_style %>"><%= status_key.humanize %></p>
+        </div>
+
+    <% end %>
+</div>
+

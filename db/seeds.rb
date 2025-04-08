@@ -87,7 +87,7 @@ end
 
 150.times do
   order = Order.create!(
-    status: %w[created paid delivered cancelled preparing out_for_delivery].sample,
+    status: %w[created paid delivered cancelled preparing ready_for_pick_up out_for_delivery].sample,
     uid: SecureRandom.uuid,
     phone: Faker::PhoneNumber.cell_phone,
     email: Faker::Internet.email,

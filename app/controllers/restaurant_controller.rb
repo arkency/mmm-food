@@ -9,7 +9,7 @@ class RestaurantController < ApplicationController
     orders = Order.includes(:order_items).includes(:products)
     @to_do = orders.where(status: "paid")
     @preparing = orders.where(status: "preparing")
-    @done = orders.where(status: "out_for_delivery")
+    @done = orders.where(status: "ready_for_pick_up")
 
     @daily_income = Order
       .includes(:order_items)

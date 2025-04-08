@@ -13,6 +13,7 @@ class Order < ApplicationRecord
     pending_payment: "pending_payment",
     paid: "paid",
     preparing: "preparing",
+    ready_for_pick_up: "ready_for_pick_up",
     out_for_delivery: "out_for_delivery",
     delivered: "delivered",
     cancelled: "cancelled"
@@ -33,7 +34,7 @@ class Order < ApplicationRecord
     raise "Invalid status transition" unless new_status
     update!(status: new_status)
 
-    if new_status == "out_for_delivery"
+    if new_status == "ready_for_pick_up"
       # Order Delivery
       # Let user know
     end
@@ -44,7 +45,7 @@ class Order < ApplicationRecord
       when :paid
         :preparing
       when :preparing
-        :out_for_delivery
+        :ready_for_pick_up
     end
   end
 

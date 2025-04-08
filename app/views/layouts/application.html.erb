@@ -41,6 +41,20 @@
           My orders
           <% end %>
       </span>
+        <%= link_to order_path(current_order.uid), class: "relative inline-block" do %>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               class="w-6 h-6 text-gray-700 hover:text-gray-900 transition"
+               fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.3 5.2a1 1 0 001 1.3h10.6a1 1 0 001-1.3L17 13M9 21h.01M15 21h.01"/>
+          </svg>
+
+          <% if current_order.order_items.any? %>
+    <span class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold rounded-full px-1">
+      <%= current_order.order_items.count %>
+    </span>
+          <% end %>
+        <% end %>
         <%= button_to "Logout", destroy_user_session_path, method: :delete,
                     class: "bg-red-100 hover:bg-red-200 text-red-700 font-bold px-3 py-1 rounded-full transition" %>
       </div>

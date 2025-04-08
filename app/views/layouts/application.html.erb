@@ -14,10 +14,19 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
     <%# Includes all stylesheet files in app/assets/stylesheets %>
+    
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+
+
+    <%# uncomment to enable morph 👇 %>
+    <%#<%= turbo_refreshes_with method: :morph, scroll: :preserve %>
+
+    <%# uncomment to enable view-transition 👇 %>
+    <%# <meta name="view-transition" content="same-origin" /> %>
+
     <%= javascript_importmap_tags %>
   </head>
-  <body class="min-h-dvh flex flex-col bg-gray-100">
+  <body class="min-h-dvh  h-full flex flex-col bg-gray-100">
     <div class="sticky top-0 z-10 bg-white/75 backdrop-blur-md backdrop-brightness-125 backdrop-saturate-150
     border-b border-white/80
     ">
@@ -63,7 +72,7 @@
         <% end %>
       </header>
     </div>
-    <main class="max-w-[80rem] w-full mx-auto flex-1">
+    <main class="max-w-[80rem] w-full mx-auto flex-1 flex items-stretch flex-col">
       <%= yield %>
     </main>
     <footer class="text-center text-sm uppercase flex justify-center items-center">

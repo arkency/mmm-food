@@ -46,6 +46,8 @@ class Order < ApplicationRecord
         :preparing
       when :preparing
         :ready_for_pick_up
+      when :ready_for_pick_up
+        :out_for_delivery
     end
   end
 

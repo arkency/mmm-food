@@ -14,7 +14,7 @@ class RestaurantController < ApplicationController
     @daily_income = Order
       .includes(:order_items)
       .includes(:products)
-      .where(status: :paid)
+      .billed
       .where("orders.created_at >= ?", 6.days.ago.beginning_of_day)
       .group_by_day('orders.created_at')
       .sum("order_items.quantity * products.price")

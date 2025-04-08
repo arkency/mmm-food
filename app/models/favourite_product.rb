@@ -1,0 +1,2 @@
+class FavouriteProduct < ApplicationRecord
+end

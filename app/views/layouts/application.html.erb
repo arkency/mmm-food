@@ -1,79 +1,79 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title><%= content_for(:title) || "Mmm Food" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
+<head>
+  <title><%= content_for(:title) || "Mmm Food" %></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
 
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
 
-    <%= yield :head %>
+  <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+  <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+  <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
-  </head>
+  <%# Includes all stylesheet files in app/assets/stylesheets %>
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+</head>
 
-  <body class="min-h-dvh flex flex-col py-2 bg-gray-100">
-  <header class="max-w-[80rem] w-full px-4 mx-auto py-4 flex justify-between items-center">
-    <a href="/">
-      <h1 class="text-4xl font-extrabold">
-        <span class="leading-none border-b-6 tracking-tight border-b-black inline-block">Mmm Food</span>
-      </h1>
-    </a>
+<body class="min-h-dvh flex flex-col py-2 bg-gray-100">
+<header class="max-w-[80rem] w-full px-4 mx-auto py-4 flex justify-between items-center">
+  <a href="/">
+    <h1 class="text-4xl font-extrabold">
+      <span class="leading-none border-b-6 tracking-tight border-b-black inline-block">Mmm Food</span>
+    </h1>
+  </a>
 
-    <% if user_signed_in? %>
-      <div class="flex items-center gap-4 text-sm">
+  <% if user_signed_in? %>
+    <div class="flex items-center gap-4 text-sm">
       <span class="text-gray-700 font-semibold">
         👋 <%= current_user.email %>
       </span>
-        <span class="text-gray-700 font-semibold">
+      <span class="text-gray-700 font-semibold">
         <%= link_to my_orders_path do %>
           My orders
           <% end %>
       </span>
-        <%= link_to order_path(current_order.uid), class: "relative inline-block" do %>
-          <svg xmlns="http://www.w3.org/2000/svg"
-               class="w-6 h-6 text-gray-700 hover:text-gray-900 transition"
-               fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.3 5.2a1 1 0 001 1.3h10.6a1 1 0 001-1.3L17 13M9 21h.01M15 21h.01"/>
-          </svg>
+      <%= link_to order_path(current_order.uid), class: "relative inline-block" do %>
+        <svg xmlns="http://www.w3.org/2000/svg"
+             class="w-6 h-6 text-gray-700 hover:text-gray-900 transition"
+             fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.3 5.2a1 1 0 001 1.3h10.6a1 1 0 001-1.3L17 13M9 21h.01M15 21h.01"/>
+        </svg>
 
-          <% if current_order.order_items.any? %>
-    <span class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold rounded-full px-1">
-      <%= current_order.order_items.count %>
-    </span>
-          <% end %>
+        <% if current_order.order_items.any? %>
+          <span class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold rounded-full px-1">
+            <%= current_order.order_items.count %>
+          </span>
         <% end %>
-        <%= button_to "Logout", destroy_user_session_path, method: :delete,
+      <% end %>
+      <%= button_to "Logout", destroy_user_session_path, method: :delete,
                     class: "bg-red-100 hover:bg-red-200 text-red-700 font-bold px-3 py-1 rounded-full transition" %>
-      </div>
-    <% else %>
-      <div class="flex items-center gap-4 text-sm">
-        <%= link_to "Login", new_user_session_path,
-                    class: "bg-teal-100 hover:bg-teal-200 text-teal-700 font-bold px-3 py-1 rounded-full transition" %>
-        <%= link_to "Sign up", new_user_registration_path,
-                    class: "bg-teal-500 hover:bg-teal-600 text-white font-bold px-3 py-1 rounded-full transition" %>
-      </div>
-    <% end %>
-  </header>
-    <main class="max-w-[80rem] w-full mx-auto flex-1">
-      <%= yield %>
-    </main>
-    <footer class="text-center text-sm uppercase flex justify-center items-center">
-      <p class="bg-gray-50 px-4 py-2 rounded-full">
-        &copy; <%= Date.current.year %> Mmm Food
-      </p>
-    </footer>
-  </body>
+    </div>
+  <% else %>
+    <div class="flex items-center gap-4 text-sm">
+      <%= link_to "Login", new_user_session_path,
+                  class: "bg-teal-100 hover:bg-teal-200 text-teal-700 font-bold px-3 py-1 rounded-full transition" %>
+      <%= link_to "Sign up", new_user_registration_path,
+                  class: "bg-teal-500 hover:bg-teal-600 text-white font-bold px-3 py-1 rounded-full transition" %>
+    </div>
+  <% end %>
+</header>
+<main class="max-w-[80rem] w-full mx-auto flex-1">
+  <%= yield %>
+</main>
+<footer class="text-center text-sm uppercase flex justify-center items-center">
+  <p class="bg-gray-50 px-4 py-2 rounded-full">
+    &copy; <%= Date.current.year %> Mmm Food
+  </p>
+</footer>
+</body>
 </html>

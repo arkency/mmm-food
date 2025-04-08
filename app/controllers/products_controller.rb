@@ -2,7 +2,7 @@ class ProductsController < ApplicationController
   before_action :authenticate_user!
   
   def index
-    @products = params[:search].present? ? Product.where("name LIKE ?", "%#{params[:search]}%") : Product.all
+    @products = params[:search].present? ? Product.with_attached_image.where("name LIKE ?", "%#{params[:search]}%") : Product.with_attached_image.all
     @favourite_products = current_user.favourite_products.pluck(:product_id)
     @order = current_order
   end

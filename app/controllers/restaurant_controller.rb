@@ -23,7 +23,7 @@ class RestaurantController < ApplicationController
   def advance_order
     @order = Order.find(params[:id])
     @order.advance_order!
-    head :ok
+    redirect_to restaurant_index_path
   end
 
   def edit_order

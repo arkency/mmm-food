@@ -12,6 +12,7 @@ Rails.application.routes.draw do
 
   get "orders/:uid" => "orders#show"
   post "orders/:uid" => "orders#order"
+  get "my_orders" => "orders#my_orders"
 
 
   resources :orders do

@@ -1,0 +1,34 @@
+<div class="py-10 px-4">
+  <h3 class="text-2xl font-semibold text-gray-800 mb-6">My Orders</h3>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-separate border-spacing-y-2">
+      <thead>
+      <tr class="text-sm font-semibold text-gray-600 uppercase tracking-wider">
+        <th class="px-4 py-2">Ordered at</th>
+        <th class="px-4 py-2">Status</th>
+        <th class="px-4 py-2">Total Price</th>
+        <th class="px-4 py-2">Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <% @orders.each do |order| %>
+        <tr class="bg-white rounded-lg shadow-sm hover:bg-gray-50 transition">
+          <td class="px-4 py-2 font-medium text-gray-800">
+            <%= order.created_at.strftime("%d %b %Y") %>
+          </td>
+          <td class="px-4 py-2 text-gray-700">
+            <%= order.status.capitalize %>
+          </td>
+          <td class="px-4 py-2 text-gray-800 font-semibold">
+            $<%= order.total_price %>
+          </td>
+          <td class="px-4 py-2">
+            <%= link_to "Show", order_path(order.uid), class: "inline-block px-3 py-1 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700 transition" %>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -22,6 +22,14 @@ class OrdersController < ApplicationController
   def index
   end
 
+  def my_orders
+    @orders = Order
+      .includes(:order_items)
+      .includes(:products)
+      .where(user_id: current_user.id)
+      .order(created_at: :desc)
+  end
+
   def show
     @order = Order.find_by(uid: params[:uid])
   end

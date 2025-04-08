@@ -75,9 +75,17 @@
     <main class="max-w-[80rem] w-full mx-auto flex-1 flex items-stretch flex-col">
       <%= yield %>
     </main>
-    <footer class="text-center text-sm uppercase flex justify-center items-center">
-      <p class="bg-gray-50 px-4 py-2 rounded-full">
-        &copy; <%= Date.current.year %> Mmm Food
+    <footer class="text-center text-sm uppercase flex justify-center items-center flex-col gap-2">
+      <p class="bg-gray-50 px-4 py-2 rounded-full mb-8">
+        &copy; <%= Date.current.year %> Mmm Food - brought to you by <a href="https://arkency.com" class="text-[#dc3e09]">Arkency</a>
+      </p>
+      
+      <p class="mb-6">
+        <% if current_page?(restaurant_path) %>
+          <%= link_to "Switch to client view 🍽️", root_path, class: "text-gray-500 hover:text-gray-900" %>
+        <% else %>
+          <%= link_to "Switch to restaurant view 🧑🏻‍🍳", restaurant_path, class: "text-gray-500 hover:text-gray-900" %>
+        <% end %>
       </p>
     </footer>
   </body>

@@ -14,6 +14,7 @@ Rails.application.routes.draw do
   post "orders/:uid" => "orders#order"
   get "my_orders" => "orders#my_orders"
 
+  put "favourite_products" => "favourite_products#update"
 
   resources :orders do
     member do

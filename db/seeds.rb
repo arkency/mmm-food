@@ -85,7 +85,7 @@ products_data.each do |product_data|
 end
 
 
-150.times do
+20.times do
   order = Order.create!(
     status: %w[created paid delivered cancelled preparing ready_for_pick_up out_for_delivery].sample,
     uid: SecureRandom.uuid,

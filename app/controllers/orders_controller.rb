@@ -10,9 +10,6 @@ class OrdersController < ApplicationController
   end
 
   def remove_item
-    puts "--------------------------------"
-    puts "remove_item"
-    puts "--------------------------------"
     @order = current_order
     @order_item = @order.order_items.find(params[:item_id])
     @order_item.destroy

@@ -9,21 +9,11 @@
     <%= button_to favourite_products_path,
                   method: :put,
                   params: { product_id: product.id },
-                  class: "absolute top-2 right-2 bg-white/80 hover:bg-white p-2 rounded-full shadow transition" do %>
+                  class: "absolute top-2 right-2 bg-white/70 backdrop-brightness-200 backdrop-saturate-150 backdrop-blur-md hover:bg-white flex justify-center items-center size-8 rounded-full shadow transition group" do %>
       <% if @favourite_products.include?(product.id) %>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-             viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-             class="w-6 h-6 text-red-500">
-          <path stroke-linecap="round" stroke-linejoin="round"
-                d="M21.8 7.4a5.5 5.5 0 00-9.3-3.9L12 4.9l-.5-.4A5.5 5.5 0 002.2 7.4c0 1.6.7 3 1.9 4.2l7.4 7.1c.2.2.6.2.8 0l7.4-7.1a5.9 5.9 0 001.9-4.2z" />
-        </svg>
+        <i class="fa-solid fa-heart text-red-500 group-hover:text-red-600 transition-colors"></i>
       <% else %>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-             viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-             class="w-6 h-6 text-gray-500 hover:text-red-500 transition">
-          <path stroke-linecap="round" stroke-linejoin="round"
-                d="M21.8 7.4a5.5 5.5 0 00-9.3-3.9L12 4.9l-.5-.4A5.5 5.5 0 002.2 7.4c0 1.6.7 3 1.9 4.2l7.4 7.1c.2.2.6.2.8 0l7.4-7.1a5.9 5.9 0 001.9-4.2z" />
-        </svg>
+        <i class="fa-regular fa-heart text-gray-500 group-hover:text-red-500 transition-colors"></i>
       <% end %>
     <% end %>  </div>
 

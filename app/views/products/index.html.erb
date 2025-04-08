@@ -14,7 +14,20 @@
   <% end %>
 </ul>
 <% else %>
-<p>No products found</p>
+
+<div class="relative">
+  <ul class="grid grid-cols-1 gap-4 @md:grid-cols-2 @[46rem]:grid-cols-3">
+    <li class="flex flex-col justify-between items-center bg-white p-4 rounded-xl gap-4 shadow-xl shadow-gray-200/50 min-h-[24rem]">
+    </li>
+    <li class="flex flex-col justify-between items-center bg-white p-4 rounded-xl gap-4 shadow-xl shadow-gray-200/50 min-h-[24rem]">
+    </li>
+    <li class="flex flex-col justify-between items-center bg-white p-4 rounded-xl gap-4 shadow-xl shadow-gray-200/50 min-h-[24rem]">
+    </li>
+  </ul>
+  <div class="absolute inset-0 flex items-center justify-center">
+    No products found :(
+  </div>
+</div>
 <% end %>
 </div>
 <%= render "sidebar" %>

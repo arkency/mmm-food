@@ -4,7 +4,11 @@ Rails 8 app with(out) Hotwire and TailwindCSS, used for the  ***From Static to R
 
 ## SUPER IMPORTANT
 
-Install **all** the dependencies before the workshop - it'll save you a lot of time!
+Install **all** the dependencies before the workshop - it'll save you a lot of time! (`./bin/setup`) 
+
+Highly recommend adding [hotwire-dev-tools](https://github.com/leonvogt/hotwire-dev-tools) to your browser.
+
+
 
 
 ## Development
@@ -29,14 +33,28 @@ The trash icon is not working correctly. It shouldn't clear the entire cart when
 
 <details>
 <summary>💡 Hint</summary>
+
 Check out the `data-turbo="false"`.
 </details>
 
 ### `02` Let's use first frame
 
-### `04` Modal support
+like button
 
-### `05` Live basket
+content missing
+
+
+### turbo confirm -> deleting dish
+
+frame your order sidebar
+
+
+<%= turbo_refreshes_with method: :morph, scroll: :preserve  %>
+
+wrap your orders table in a turbo frame (with pagination!)
+
+
+
 
 ### `06` Let's talk about morph vs stream
 
@@ -44,8 +62,26 @@ Check out the `data-turbo="false"`.
 
 ### `08` Autosubmit search form
 
+### `04` Modal support
+
+### `05` Live basket
+
 ### `09` Add a loading spinner
 
 ### `10` Live update order status
 
 ### `11` Live update the chart 
+
+### Prevent jumping to the top orders table
+
+### Stream new orders to the table
+
+### Folding / unfolding orders kanban
+
+### live removing out for delivery orders
+
+### view transition for checkout 
+
+
+
+### likes 

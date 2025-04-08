@@ -1,60 +1,54 @@
- <div class="grid grid-cols-[1fr_20rem] my-10 gap-8 px-4">
- <%= form_with url: order_path(order.uid), class: "contents", method: :post do |form| %>
-  <div class="col-span-2 mb-4">
-    <h1 class="text-2xl uppercase font-bold mb-6 flex justify-between items-center">Order <%= order.uid %></h1>
-    <p class="text-sm text-gray-500">Status: <%= order.status %></p>
-  </div>
-  <div>
-  <div class="bg-white p-8 rounded-lg shadow-lg">
-    <h2 class="text-xl uppercase font-bold mb-6 flex justify-between items-center">Delivery details</h2>
-    <div class="mb-4">
-      <%= render InputComponent.new(label: "Name", name: "name", value: order.name, placeholder: "Name") %>
+ 
+<div class="grid grid-cols-[1fr_20rem] my-10 gap-x-8 px-4">
+  <%= form_with url: order_path(order.uid), class: "contents", method: :post do |form| %>
+    <div class="col-span-2 ">
+      <h1 class="text-lg text-gray-400 uppercase font-bold px-8 py-4  flex justify-between items-center">Order <%= order.uid %></h1>
     </div>
-    <div class="mb-4">
-      <%= render InputComponent.new(label: "Street", name: "street", value: order.street, placeholder: "Street") %>
-    </div>
-    <div class="mb-4">
-      <%= render InputComponent.new(label: "City", name: "city", value: order.city, placeholder: "City") %>
-    </div>
-    <div class="mb-4">
-      <%= render InputComponent.new(label: "Zip Code", name: "zip_code", value: order.zip_code, placeholder: "Zip Code") %>
-    </div>
-    <div class="mb-4">
-      <%= render InputComponent.new(label: "Phone", name: "phone", value: order.phone, placeholder: "Phone") %>
-    </div>
-    <div class="mb-4">
-      <%= render InputComponent.new(label: "Email", name: "email", value: order.email, placeholder: "Email") %>
-    </div>
-  </div>
-  <%= render ButtonComponent.new(type: "submit", css: "w-full mt-12") do %>
-   Order &amp; pay <%= order.total_price %> PLN
-  <% end %>
-  </div>
-  <aside>
-    <div class="bg-white p-8 rounded-lg shadow-lg sticky top-0">
-        <h2 class="text-xl uppercase font-bold mb-6 flex justify-between items-center">Basket <span class="text-sm text-gray-500">(<%= pluralize(order.order_items.count, "Product") %>)</span></h2>
-         <ul class="*:py-4 divide-y divide-gray-200 -mx-2">
-            <% @order.order_items.each do |item| %>
-            <li class="px-2 group">
-                <div class="font-medium mb-2 flex justify-between items-center"><%= item.product.name %>
-                <%= button_to remove_item_order_path(@order), method: :post, params: {item_id: item.id} do %>
-                    <i class="fa-solid text-gray-400 hover:text-red-800 fa-trash !hidden cursor-pointer group-hover:!block"></i>
-                <% end %>
-                </div>
-
-                <div class="flex justify-between items-center gap-2">
-                    <span class="text-xs">(<%= item.product.price %> PLN)</span>
-                    <span class="text-sm ml-auto">&times; <%= item.quantity %></span>
-                    <span class="text-sm"><%= item.product.price * item.quantity %> PLN</span>
-                </div>
-            </li>
-            <% end %>
-        </ul>
-        <div class="flex justify-between items-center mb-5 mt-3 font-bold font-sm">
-          <span class="text-sm">Total</span>
-          <span class="text-sm"><%=order.total_price %> PLN</span>
+    <div>
+      <div class="bg-white p-8 rounded-lg shadow-lg">
+        <h2 class="text-xl uppercase font-bold mb-6 flex justify-between items-center">Delivery details 🚚</h2>
+        <div class="mb-4">
+          <%= render InputComponent.new(label: "Name", name: "name", value: order.name, placeholder: "Name", required: true) %>
         </div>
+        <div class="mb-4">
+          <%= render InputComponent.new(label: "Street", name: "street", value: order.street, placeholder: "Street", required: true) %>
+        </div>
+        <div class="mb-4">
+          <%= render InputComponent.new(label: "City", name: "city", value: order.city, placeholder: "City", required: true) %>
+        </div>
+        <div class="mb-4">
+          <%= render InputComponent.new(label: "Zip Code", name: "zip_code", value: order.zip_code, placeholder: "Zip Code", required: true) %>
+        </div>
+        <div class="mb-4">
+          <%= render InputComponent.new(label: "Phone", name: "phone", value: order.phone, placeholder: "Phone", required: true) %>
+        </div>
+        <div class="mb-4">
+          <%= render InputComponent.new(label: "Email", name: "email", value: order.email, placeholder: "Email", required: true) %>
+        </div>
+      </div>
+      <%= render ButtonComponent.new(type: "submit", css: "w-full mt-12 !text-2xl") do %>
+        Order &amp; pay <%= order.total_price %> PLN
+      <% end %>
     </div>
-  </aside>  
-  <% end %>
-</div>
+    <aside>
+      <div class="bg-white p-8 rounded-lg shadow-lg sticky top-0">
+        <h2 class="text-xl uppercase font-bold mb-6 flex justify-between items-center">Your order <span class="text-sm text-gray-500">(<%= pluralize(@order.total_quantity, "Product") %>)</span></h2>
+        <ul class="divide-y divide-gray-200 -mx-2 mb-2">
+          <% @order.order_items.each do |item| %>
+            <li class="py-2 last:pb-0  group  ">
+              <div class="p-2 ">
+                <div class="font-medium mb-2 flex justify-between items-center"><%= item.product.name %>
+                </div>
+                <div class="flex justify-between items-center gap-2">
+                  <span class="text-xs"><%= item.product.price %> PLN</span>
+                  <span class="text-sm ml-auto">&times; <%= item.quantity %></span>
+                  <span class="text-sm font-semibold"><%= item.product.price * item.quantity %> PLN</span>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+          <p class=" text-gray-900 text-right pt-2 border-t-2 border-black text-xs">TOTAL: <span class="font-semibold text-base"><%= @order.total_price %> PLN</span></p>
+        </div>
+      </aside>
+    <% end %>
+  </div>

@@ -23,6 +23,12 @@ class RestaurantController < ApplicationController
   def advance_order
     @order = Order.find(params[:id])
     @order.advance_order!
+    Turbo::StreamsChannel.broadcast_update_to(
+      "order-progress",
+      target: "order-progress-#{@order.id}",
+      partial: "orders/progress",
+      locals: { status: @order.status }
+    )
 
     respond_to do |format|
       format.html { redirect_to restaurant_index_path }

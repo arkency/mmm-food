@@ -7,16 +7,16 @@ class RestaurantController < ApplicationController
                                .joins(:products)
                                 .sum("products.price * order_items.quantity")
     orders = Order.includes(:order_items).includes(:products)
-    @to_do = orders.where(status: "paid")
-    @preparing = orders.where(status: "preparing")
-    @done = orders.where(status: "ready_for_pick_up")
+    @to_do = orders.where(status: "paid").order(created_at: :desc)
+    @preparing = orders.where(status: "preparing").order(created_at: :desc)
+    @done = orders.where(status: "ready_for_pick_up").order(created_at: :desc)
 
     @daily_income = Order
       .includes(:order_items)
       .includes(:products)
       .billed
       .where("orders.created_at >= ?", 6.days.ago.beginning_of_day)
-      .group_by_day('orders.created_at')
+      .group_by_day("orders.created_at")
       .sum("order_items.quantity * products.price")
   end
 
@@ -32,7 +32,7 @@ class RestaurantController < ApplicationController
 
   def adjust_order
     @order = Order.find(params[:id])
-    @order.update(params.expect(order: [:street, :city, order_items_attributes: [[:id, :quantity]]]))
+    @order.update(params.expect(order: [ :street, :city, order_items_attributes: [ [ :id, :quantity ] ] ]))
     redirect_to restaurant_show_order_path(@order.id)
   end
 

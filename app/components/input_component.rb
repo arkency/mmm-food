@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class InputComponent < ViewComponent::Base
-  def initialize(type: "text", name: "", value: "", placeholder: "", label: "", css: "", variant: "default", required: false)
+  def initialize(type: "text", name: "", value: "", placeholder: "", label: "", css: "asdasd", variant: "default", required: false, data: {})
     @type = type
     @name = name
     @value = value
@@ -10,5 +10,6 @@ class InputComponent < ViewComponent::Base
     @css = css
     @variant = variant
     @required = required
+    @data = data
   end
 end

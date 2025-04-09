@@ -4,7 +4,7 @@ Rails 8 app with(out) Hotwire and TailwindCSS, used for the  ***From Static to R
 
 ## SUPER IMPORTANT
 
-Install **all** the dependencies before the workshop - it'll save you a lot of time! (`./bin/setup`) 
+Install **all** the dependencies before the workshop - it'll save you a lot of time! (`./bin/setup`)
 
 Highly recommend adding [hotwire-dev-tools](https://github.com/leonvogt/hotwire-dev-tools) to your browser.
 
@@ -19,7 +19,7 @@ Highly recommend adding [hotwire-dev-tools](https://github.com/leonvogt/hotwire-
 
 ## Brief
 
-During the workshop we'll transform a static food ordering Rails app into a reactive one using all parts of Hotwire. Make sure (again!) to check out this repo before the workshop starts and install all the dependencies. 
+During the workshop we'll transform a static food ordering Rails app into a reactive one using all parts of Hotwire. Make sure (again!) to check out this repo before the workshop starts and install all the dependencies.
 
 ## Quests
 
@@ -149,7 +149,7 @@ Solution at `git checkout ex7_done`
 
 ### `08` Improve user experience of dashboard for kitchen
 
-Currently when moving orders through preparation process the page is reloaded. Our goal is to improve the user experience 
+Currently when moving orders through preparation process the page is reloaded. Our goal is to improve the user experience
 by using turbo frames.
 
 Go to the `app/views/restaurant/index.html.erb` file. Use `<%= turbo_frame_tag ... ` to wrap the kitchen kanban-like view.
@@ -200,6 +200,49 @@ Frame is the answer.
 `git checkout ex9_step_4`
 </details>
 
+### `10` Refresh number of items in cart icon after removing dish from order
+
+Currently when removing a dish from the order, the number of items in the cart icon is not updated.
+Let's fix that.
+
+We have to do 3 steps:
+1. Add unique dom id to total quantity number that is displayed on the top of the cart icon (`app/views/layouts/application.html.erb`)
+2. In the `app/controllers/orders_controller.rb` change `redirect_to` to `respond_to` with `format.turbo_stream`
+3. Last but not least, we have to fix the bug with order items not being removed from the order itself. To do that, we have to:
+   3.1. Add unique dom id to the order item in the `app/views/products/_sidebar.html.erb` file.
+   3.2. Add the `turbo_stream.remove(@order_item)` instruction to the `respond_to` in controller
+
+<details>
+<summary>Step 1</summary>
+```erb
+<span id="total-quantity"> ... </span>
+```
+
+`git checkout ex10_step_1`
+</details>
+
+<details>
+<summary>Step 2</summary>
+```ruby
+    respond_to do |format|
+      format.html { redirect_to products_path }
+      format.turbo_stream do
+        render turbo_stream: [
+          turbo_stream.update("total-quantity", @order.total_quantity),
+        ]
+      end
+    end
+```
+
+`git checkout ex10_step_2`
+</details>
+
+<details>
+<summary>Step 3</summary>
+Into the `respond_to` block add: `turbo_stream.remove(@order_item)`
+
+`git checkout ex10_step_3`
+</details>
 
 ### `11` Convert columns with streams
 
@@ -266,6 +309,46 @@ Fix the error that occurs in browsers dev console when moving the order from the
 
 `git checkout ex11_step_5`
 </details>
+
+### `12`  Live update order status
+
+Our goal is to refresh the status page of an order (`app/views/orders/show.html.erb`) without reloading the page for
+hungry user waiting for their food.
+
+<details>
+<summary>Step 1</summary>
+In the `app/views/orders/_status.html.erb` file add a turbo frame tag (or div with an id) around the order progress partial.
+
+In order to receive streams at specific view we have to subscribe to the channel.
+```erb
+<%= turbo_stream_from order-progress %>
+```
+
+`git checkout ex12_step1`
+</details>
+
+<details>
+<summary>Step 2</summary>
+Now our goal is to broadcast the streams when the order status is changed.
+
+We have to do that in two places.
+
+In both `app/jobs/simulate_order_process_job.rb` and `app/controllers/orders_controller.rb` files add following code:
+```ruby
+    Turbo::StreamsChannel.broadcast_update_to(
+      "order-progress",
+      target: "order-progress-#{order_id}",
+      partial: "orders/progress",
+      locals: { status: status }
+    )
+```
+
+Adjust the code in the controller, it doesn't use `status`.
+
+`git checkout ex12_step2`
+</details>
+
+
 
 ### `06` Let's talk about morph vs stream
 

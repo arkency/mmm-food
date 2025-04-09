@@ -347,35 +347,3 @@ Adjust the code in the controller, it doesn't use `status`.
 
 `git checkout ex12_step2`
 </details>
-
-
-
-### `06` Let's talk about morph vs stream
-
-### `07` Improve the adding to basket experience
-
-### `08` Autosubmit search form
-
-### `04` Modal support
-
-### `05` Live basket
-
-### `09` Add a loading spinner
-
-### `10` Live update order status
-
-### `11` Live update the chart 
-
-### Prevent jumping to the top orders table
-
-### Stream new orders to the table
-
-### Folding / unfolding orders kanban
-
-### live removing out for delivery orders
-
-### view transition for checkout 
-
-
-
-### likes 

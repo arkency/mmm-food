@@ -6,7 +6,17 @@ class OrdersController < ApplicationController
     @order_item = @order.order_items.new(product_id: params[:product_id], quantity: params[:quantity])
     @order.order_items << @order_item
     @order.save
-    redirect_to products_path
+
+    respond_to do |format|
+      format.html { redirect_to products_path }
+      format.turbo_stream do
+        render turbo_stream: [
+          turbo_stream.update("total-quantity", @order.total_quantity),
+          turbo_stream.update("modal", ""),
+          turbo_stream.update("sidebar-container", partial: "products/sidebar", locals: { order: @order })
+        ]
+      end
+    end
   end
 
   def remove_item
@@ -18,7 +28,7 @@ class OrdersController < ApplicationController
       format.turbo_stream do
         render turbo_stream: [
           turbo_stream.update("total-quantity", @order.total_quantity),
-          turbo_stream.remove(@order_item),
+          turbo_stream.remove(@order_item)
         ]
       end
     end
@@ -77,5 +87,4 @@ class OrdersController < ApplicationController
     order = Order.create(status: :created)
     session[:order_uid] = order.uid
   end
-
 end

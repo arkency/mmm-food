@@ -22,7 +22,7 @@
         </ul>
         <p class=" text-gray-900 text-right pt-2 border-t-2 border-black text-xs">TOTAL: <span class="font-semibold text-base"><%= @order.total_price %> PLN</span></p>
         <div class="mt-6 flex justify-between items-center">
-            <a href="<%= orders_clear_path	%>" class=" text-gray-500" data-turbo="false"><i class="fa-solid fa-trash"></i></a>
+            <a href="<%= orders_clear_path	%>" data-turbo-prefetch="false" class=" text-gray-500"><i class="fa-solid fa-trash"></i></a>
             <a href="<%= order_path(@order.uid) %>" class="bg-teal-400 hover:bg-teal-500 transition-colors text-white px-4 py-2 rounded-full font-bold text-sm uppercase tracking-wide">Go to Checkout &rarr;</a>
         </div>
   <% end %>

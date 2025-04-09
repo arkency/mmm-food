@@ -200,6 +200,49 @@ Frame is the answer.
 `git checkout ex9_step_4`
 </details>
 
+### `10` Refresh number of items in cart icon after removing dish from order 
+
+Currently when removing a dish from the order, the number of items in the cart icon is not updated.
+Let's fix that.
+
+We have to do 3 steps:
+1. Add unique dom id to total quantity number that is displayed on the top of the cart icon (`app/views/layouts/application.html.erb`)
+2. In the `app/controllers/orders_controller.rb` change `redirect_to` to `respond_to` with `format.turbo_stream`
+3. Last but not least, we have to fix the bug with order items not being removed from the order itself. To do that, we have to:
+   3.1. Add unique dom id to the order item in the `app/views/products/_sidebar.html.erb` file. 
+   3.2. Add the `turbo_stream.remove(@order_item)` instruction to the `respond_to` in controller
+
+<details>
+<summary>Step 1</summary>
+```erb
+<span id="total-quantity"> ... </span>
+```
+
+`git checkout ex10_step_1`
+</details>
+
+<details>
+<summary>Step 2</summary>
+```ruby
+    respond_to do |format|
+      format.html { redirect_to products_path }
+      format.turbo_stream do
+        render turbo_stream: [
+          turbo_stream.update("total-quantity", @order.total_quantity),
+        ]
+      end
+    end
+```
+
+`git checkout ex10_step_2`
+</details>
+
+<details>
+<summary>Step 3</summary>
+Into the `respond_to` block add: `turbo_stream.remove(@order_item)`
+
+`git checkout ex10_step_3`
+</details>
 
 ### `06` Let's talk about morph vs stream
 

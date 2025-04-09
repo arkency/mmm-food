@@ -1,7 +1,10 @@
+<%= turbo_stream_from "order-progress" %>
 <div class="max-w-2xl mx-auto w-full mt-12 ">
   <h1 class="text-2xl font-bold mb-6 ml-4">Order summary</h1>
   <div class=" bg-white rounded-lg p-8 space-y-6">
+    <div id="order-progress-<%= order.id %>"
     <%= render "progress", status: order.status %>
+    </div>
     <div>
       <ul class="py-4 divide-y divide-gray-200">
         <% order.order_items.each do |item|     %>

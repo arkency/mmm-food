@@ -200,7 +200,7 @@ Frame is the answer.
 `git checkout ex9_step_4`
 </details>
 
-### `10` Refresh number of items in cart icon after removing dish from order
+### `10` Refresh number of items in cart icon after removing dish from order 
 
 Currently when removing a dish from the order, the number of items in the cart icon is not updated.
 Let's fix that.

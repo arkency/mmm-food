@@ -4,7 +4,7 @@
         <h2 class="text-xl uppercase font-bold mb-6 flex justify-between items-center">Your order <span class="text-sm text-gray-500">(<%= pluralize(@order.total_quantity, "Product") %>)</span></h2>
         <ul class="divide-y divide-gray-200 -mx-2 mb-2">
             <% @order.order_items.each do |item| %>
-            <li class="py-2 last:pb-0  group  ">
+            <li class="py-2 last:pb-0  group  " id="<%= dom_id(item) %>">
                 <div class="p-2 group-hover:bg-gray-100 transition-colors rounded-md">
                 <div class="font-medium mb-2 flex justify-between items-center"><%= item.product.name %>
                 <%= button_to remove_item_order_path(@order), method: :post, params: {item_id: item.id}, data: { turbo_confirm: "Are you sure?" } do %>

@@ -18,6 +18,7 @@ class OrdersController < ApplicationController
       format.turbo_stream do
         render turbo_stream: [
           turbo_stream.update("total-quantity", @order.total_quantity),
+          turbo_stream.remove(@order_item),
         ]
       end
     end

@@ -201,6 +201,72 @@ Frame is the answer.
 </details>
 
 
+### `11` Convert columns with streams
+
+Currently when an order is moved in the kitchen dashboard from one state to another, the full page is rendered.
+
+<details>
+<summary>Step 1</summary>
+In the `app/views/restaurant/index.html.erb` file add ids to all three columns. Use:
+* new-orders
+* preparing-orders
+* done-orders 
+
+Those have to be the same as in the `OrderHelper#status_to_kitchen_kanban_id`
+
+`git checkout ex11_step_1`
+</details>
+
+<details>
+<summary>Step 2</summary>
+Prepare `advance_order.turbo_stream.erb` file in the `app/views/restaurant` folder.
+Our goal is to remove the order from the old column and add it to the new one.
+
+```erb
+<%= turbo_stream.prepend(status_to_kitchen_kanban_id(@order.status)) do %>
+<%= render 'restaurant/order', order: @order %>
+<% end %>
+<%= turbo_stream.remove(@order) %>
+ 
+```
+
+`git checkout ex11_step_2`
+</details>
+
+<details>
+<summary>Step 3</summary>
+Adjust the controller:
+
+```ruby
+  def advance_order
+    @order = Order.find(params[:id])
+    @order.advance_order!
+
+    respond_to do |format|
+      format.html { redirect_to restaurant_index_path }
+      format.turbo_stream
+      end
+  end
+```
+
+`git checkout ex11_step_3`
+</details>
+
+<details>
+<summary>Step 4</summary>
+It works well but the UI is kind of clunky after the change. There are multiple ways to fix that.
+We suggest moving the `<li>` element into the turbo frame tag of order.
+
+`git checkout ex11_step_4`
+</details>
+
+<details>
+<summary>Step 5</summary>
+Fix the error that occurs in browsers dev console when moving the order from the last column.
+
+`git checkout ex11_step_5`
+</details>
+
 ### `06` Let's talk about morph vs stream
 
 ### `07` Improve the adding to basket experience

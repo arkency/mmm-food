@@ -8,6 +8,6 @@ export default class extends Controller {
 
 
   close() {
-    console.log(this.element)
+    this.element.close()
   }
 }

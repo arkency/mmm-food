@@ -1,5 +1,5 @@
 <div class=" px-4 rounded-md mb-8">
-    <%= form_with url: products_path, data: { turbo_frame: "results", controller: "search" }, method: :get do |form| %>
+    <%= form_with url: products_path, data: { turbo_frame: "results", turbo_action: "advance", controller: "search" }, method: :get do |form| %>
     <div class="flex gap-4">
     <%= render InputComponent.new(label: "Search", data: { action: "input->search#submit" }, name: "search", value: "", placeholder: "Search for your favorite dish", variant: "inline", css: "bg-white !m-0") %>
     <%= render ButtonComponent.new(type: "submit", css: "!bg-black/80 cursor-pointer hover:!bg-black size-14") do %>

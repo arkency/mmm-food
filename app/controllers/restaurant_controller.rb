@@ -1,15 +1,15 @@
 class RestaurantController < ApplicationController
   def index
-    @pagy, @records = pagy(Order.all)
+    @pagy, @records = pagy(Order.all.order(created_at: :desc))
     @total_income_today = Order.billed
                                .where("orders.created_at >= ?", Time.zone.now.beginning_of_day)
                                .joins(:order_items)
                                .joins(:products)
                                 .sum("products.price * order_items.quantity")
-    orders = Order.includes(:order_items).includes(:products)
-    @to_do = orders.where(status: "paid").order(created_at: :desc)
-    @preparing = orders.where(status: "preparing").order(created_at: :desc)
-    @done = orders.where(status: "ready_for_pick_up").order(created_at: :desc)
+    orders = Order.includes(:order_items).includes(:products).order(created_at: :desc)
+    @to_do = orders.where(status: "paid")
+    @preparing = orders.where(status: "preparing")
+    @done = orders.where(status: "ready_for_pick_up")
 
     @daily_income = Order
       .includes(:order_items)

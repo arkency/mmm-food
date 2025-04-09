@@ -1,3 +1,4 @@
+<%= turbo_frame_tag dom_id(@order) do %>
 <%= form_with model: @order, url: restaurant_adjust_order_path(@order), method: :patch, class: "bg-white p-4 rounded-2xl shadow-sm flex justify-between gap-4 relative border border-gray-200" do |f| %>
   <div class="space-y-1 w-full">
     <div>
@@ -28,4 +29,5 @@
       <%= f.submit "Save", class: "border-teal-500 border-1 text-teal-500 hover:bg-teal-500 hover:text-white  py-2 px-4 rounded-full transition-colors" %>
     </div>
   </div>
+<% end %>
 <% end %>

@@ -402,33 +402,70 @@ We have a search form in the products index. It doesn't submit when we type, and
 </details>
 
 
+### `14` Add a modal
 
-### `06` Let's talk about morph vs stream
+Time to fight the biggest enemy of all: the modal.
 
-### `07` Improve the adding to basket experience
+<details>
+  <summary>Step 1</summary>
+  Add a `modal` turbo frame to the `app/layouts/application.html.erb` file.
 
-### `08` Autosubmit search form
+  `git checkout ex14_step1`
+</details>
 
-### `04` Modal support
+<details>
+  <summary>Step 2</summary>
+  Let's display the `add_to_order_product_path` in the new modal frame by adding a `data-turbo-frame="modal"` attribute to the link. Also let's wrap our add to order form in a turbo frame in `app/views/products/add_to_order.html.erb` file.
 
-### `05` Live basket
+  `git checkout ex14_step2`
+</details>
 
-### `09` Add a loading spinner
+<details>
+  <summary>Step 3</summary>
+  We've prepared a modal viewcomponent and stimulus controller, but it's not connected to the modal frame yet.
 
-### `10` Live update order status
+  Let's have a look inside the viewcomponent first and then use it inside `app/views/products/add_to_order.html.erb` file by replacing the existing modal frame with `<%= render TurboModalComponent.new(title: "Add to order") do %>`
 
-### `11` Live update the chart 
+  `git checkout ex14_step3`
+</details>
 
-### Prevent jumping to the top orders table
+<details>
+  <summary>Step 4</summary>
+  Fix the close button by adding `this.element.close()` to the stimulus controller.
 
-### Stream new orders to the table
+  `git checkout ex14_step4`
+</details>
 
-### Folding / unfolding orders kanban
+<details>
+  <summary>Step 5</summary>
+  Nice! Now we have a working modal! But there's one more thing to do. 
+  The numbers of items & the order itself are not updating.
 
-### live removing out for delivery orders
+  Let's fix that by adding a `turbo_stream` to the orders controller.
 
-### view transition for checkout 
+  ```respond_to do |format|
+      format.html { redirect_to products_path }
+      format.turbo_stream do
+        render turbo_stream: [
+          turbo_stream.update("total-quantity", @order.total_quantity),
+          turbo_stream.update("modal", ""),
+          turbo_stream.update("sidebar-container", partial: "products/sidebar", locals: { order: @order })
+        ]
+      end
+    end
+  ```
+  One more thing is to wrap the sidebar in another element with an id `sidebar-container` so we can reach it with the stream. 
+  This way we can update it without reloading the page.
+  `git checkout ex14_step5`
+</details>
 
 
+## Final words
 
-### likes 
+We hope you enjoyed the workshop! There are many more things to explore in Hotwire within this app so feel free to experiment!
+
+If you have any questions, please feel free to ask.
+
+Cheers!
+
+[Maciej](https://linkedin.com/in/maciejkorsan) and [Łukasz](https://linkedin.com/in/lreszke) from [Arkency](https://arkency.com)

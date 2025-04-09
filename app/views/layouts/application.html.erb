@@ -55,7 +55,7 @@
               </svg>
               <% if current_order.order_items.any? %>
                 <span class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold rounded-full px-1">
-                  <%= current_order.order_items.count %>
+                  <span id="total-quantity"><%= current_order.total_quantity %></span>
                 </span>
               <% end %>
             <% end %>

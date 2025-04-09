@@ -12,9 +12,7 @@
     <h3 class="font-bold text-lg mb-2">New orders</h3>
     <ul class="flex flex-col gap-4 w-full" id="new-orders">
       <% @to_do.each do |order| %>
-        <li>
           <%= render "order", order: order %>
-        </li>
       <% end %>
       <% if @to_do.empty? %>
         <li>

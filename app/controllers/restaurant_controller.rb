@@ -33,7 +33,7 @@ class RestaurantController < ApplicationController
   def adjust_order
     @order = Order.find(params[:id])
     @order.update(params.expect(order: [ :street, :city, order_items_attributes: [ [ :id, :quantity ] ] ]))
-    redirect_to restaurant_show_order_path(@order.id)
+    redirect_to restaurant_index_path(@order.id)
   end
 
   def show_order

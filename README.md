@@ -29,31 +29,176 @@ Open the network tab in your browser's dev tools and check the requests being ma
 
 ### `01` Fix the broken link
 
-The trash icon is not working correctly. It shouldn't clear the entire cart when hovered over. Fix it so that it only clears it when clicked.
+Go the `/products` page.
+
+The trash icon is not working correctly. Check it out yourself:
+
+* Add a dish to your order
+* Hover over the trash icon
+* Refresh the page
+
+It shouldn't clear the entire cart when hovered over.
+Fix it so that it only clears it when clicked.
+
+Take a look at the `app/views/products/_sidebar.html.erb`. Specifically at the link to `orders_clear_path`.
 
 <details>
-<summary>💡 Hint</summary>
+<summary>💡 Solution</summary>
 
-Check out the `data-turbo="false"`.
+Add the `data-turbo="false"` to the link to keep the existing behaviour.
+
+`git checkout ex1_done`
 </details>
 
 ### `02` Let's use first frame
 
-like button
+Once again, at the `/products` page, notice the heart icon next to the dish name. You can click it to make it a favourite.
+Currently it reloads the page. It's not good UX.
 
-content missing
+Let's improve the UX by introducing turbo frame to the like button.
+You'll find the like button at `app/views/products/_product.html.erb`.
 
+Tip --> `<%= turbo_frame_tag dom_id(product) do %>`
 
-### turbo confirm -> deleting dish
+<details>
+<summary>💡 Hint</summary>
+Wrap the content of `app/views/products/_product.html.erb` in a turbo frame.
+Click the like button. No reload!
 
-frame your order sidebar
+But... Check the `Order` button now.
+</details>
 
+<details>
+<summary>💡 Hint</summary>
+Add `data-turbo-frame="_top"` to the `a` element redirecting to `add_to_order_product_path`.
+</details>
 
-<%= turbo_refreshes_with method: :morph, scroll: :preserve  %>
+### `03` Confirmation on deleting a dish from the order
 
-wrap your orders table in a turbo frame (with pagination!)
+Add functionality to confirm the deletion of a dish from the order.
 
+Go to the `app/views/products/_sidebar.html.erb` file. Look for the `button_to` helper with `remove_item_order_path`.
 
+Tip --> `data-turbo-confirm`
+
+<details>
+<summary>💡 Solution</summary>
+Add `data: { turbo_confirm = "your_confirmation_prompt" }` to the `button_to` helper.
+</details>
+
+### `04` Don't reload the page when removing dish from the order
+
+Now, use the turbo frame to stop the page from reloading when clearing the order.
+Go to the `app/views/products/_sidebar.html.erb` file.
+
+<details>
+<summary>💡 Hint</summary>
+Wrap the content of sidebar in a turbo frame. But be careful! Sidebar is sticky and it should still be after the change :)
+
+Now it works great. But... the scroll position is not preserved. Let's fix that by enabling morphing.
+
+Go to the `app/views/layouts/application.html.erb` file.
+Uncomment the link with `<%= turbo_refreshes_with method: :morph, scroll: :preserve  %>`
+</details>
+
+<details>
+<summary>💡 Solution</summary>
+`git checkout ex4_sidebar`
+</details>
+
+### `05` Don't reload the page when clearing the order
+
+When you clear the whole order, the page still reloads. How to fix that?
+
+<details>
+<summary>💡 Hint</summary>
+In the first exercise we added `data-turbo="false"` to the link that clears the order.
+We should change it to `data-turbo-prefetch="false"` instead.
+</details>
+
+<details>
+<summary>💡 Solution</summary>
+`git checkout ex5_clear_order_works`
+</details>
+
+### `06` Break out of turbo frame
+
+Click the `Go to checkout` button. What happens?
+
+<details>
+<summary>💡 Solution</summary>
+Add `data-turbo-frame="_top"` to the `a` element redirecting to `checkout_path`.
+`git checkout ex6_done`
+</details>
+
+### `07` Paginate Orders table without reload!
+
+Currently when restaurant workers want to go through order history, they have to reload the page to see the next page of orders.
+Let's improve that.
+
+Go to the `app/views/restaurant/index.html.erb` file. Use `<%= turbo_frame_tag ... ` to wrap the orders table.
+
+<details>
+<summary>💡 Hint</summary>
+You wrapped the table but it didn't work? Try extending the turbo frame to include the pagination links as well.
+
+Alternatively you can add `data-turbo-frame` to the pagination links.
+
+Solution at `git checkout ex7_done`
+</details>
+
+### `08` Improve user experience of dashboard for kitchen
+
+Currently when moving orders through preparation process the page is reloaded. Our goal is to improve the user experience 
+by using turbo frames.
+
+Go to the `app/views/restaurant/index.html.erb` file. Use `<%= turbo_frame_tag ... ` to wrap the kitchen kanban-like view.
+
+<details>
+<summary>💡 Hint</summary>
+Solution at `git checkout ex8_done`
+</details>
+
+### `09` Inline edit order address at restaurant page
+
+Before our last change it was possible to edit an order address in separate page. We broke that by introducing the
+turbo frame tag. No worries. We'll fix that and improve UX by introducing inline editing of order address.
+
+<details>
+<summary>Step 1</summary>
+Go to the `app/views/restaurant/_order.html.erb` file.
+Wrap it in a turbo frame tag.
+
+`git checkout ex9_step_1`
+</details>
+
+<details>
+<summary>Step 2</summary>
+Go to the `app/views/restaurant/edit_order.html.erb` file.
+Wrap it in a turbo frame tag.
+
+`git checkout ex9_step_2`
+</details>
+
+<details>
+<summary>Step 3</summary>
+Go to the `app/controllers/restaurant_controller.rb` file.
+Instead of redirecting to `show_order_path`, redirect to `restaurant_index_path`.
+
+`git checkout ex9_step_3`
+</details>
+
+<details>
+<summary>Step 4</summary>
+But what happened to moving orders between states in the kanban view?
+It stopped working!
+
+Why?
+
+Frame is the answer.
+
+`git checkout ex9_step_4`
+</details>
 
 
 ### `06` Let's talk about morph vs stream

@@ -55,6 +55,7 @@
 </div>
 <div class="py-8">
   <h3 class="text-xl font-bold mb-2 ml-4">Order history</h3>
+  <%= turbo_frame_tag "order-history" do %>
   <table class="table-auto w-full text-left border-separate border-spacing-y-2">
     <thead>
       <tr class="text-sm font-semibold *:first:rounded-l-xl *:last:rounded-r-xl *:p-4">
@@ -84,5 +85,6 @@
         <% end %>
       </nav>
     </div>
+  <% end %>
   <% end %>
 </div>

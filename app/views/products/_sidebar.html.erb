@@ -6,7 +6,7 @@
             <li class="py-2 last:pb-0  group  ">
                 <div class="p-2 group-hover:bg-gray-100 transition-colors rounded-md">
                 <div class="font-medium mb-2 flex justify-between items-center"><%= item.product.name %>
-                <%= button_to remove_item_order_path(@order), method: :post, params: {item_id: item.id} do %>
+                <%= button_to remove_item_order_path(@order), method: :post, params: {item_id: item.id}, data: { turbo_confirm: "Are you sure?" } do %>
                     <i class="fa-solid text-gray-400 hover:text-red-800 fa-trash !hidden cursor-pointer group-hover:!block"></i>
                 <% end %>
                 </div>

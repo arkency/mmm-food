@@ -310,6 +310,45 @@ Fix the error that occurs in browsers dev console when moving the order from the
 `git checkout ex11_step_5`
 </details>
 
+### `12`  Live update order status
+
+Our goal is to refresh the status page of an order (`app/views/orders/show.html.erb`) without reloading the page for 
+hungry user waiting for their food.
+
+<details>
+<summary>Step 1</summary>
+In the `app/views/orders/_status.html.erb` file add a turbo frame tag (or div with an id) around the order progress partial.
+
+In order to receive streams at specific view we have to subscribe to the channel.
+```erb
+<%= turbo_stream_from order-progress %>
+```
+
+`git checkout ex12_step1`
+</details>
+
+<details>
+<summary>Step 2</summary>
+Now our goal is to broadcast the streams when the order status is changed.
+
+We have to do that in two places.
+
+In both `app/jobs/simulate_order_process_job.rb` and `app/controllers/orders_controller.rb` files add following code:
+```ruby
+    Turbo::StreamsChannel.broadcast_update_to(
+      "order-progress",
+      target: "order-progress-#{order_id}",
+      partial: "orders/progress",
+      locals: { status: status }
+    )
+```
+
+Adjust the code in the controller, it doesn't use `status`.
+
+`git checkout ex12_step2`
+</details>
+
+
 ### `06` Let's talk about morph vs stream
 
 ### `07` Improve the adding to basket experience

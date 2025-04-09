@@ -13,7 +13,14 @@ class OrdersController < ApplicationController
     @order = current_order
     @order_item = @order.order_items.find(params[:item_id])
     @order_item.destroy
-    redirect_to products_path
+    respond_to do |format|
+      format.html { redirect_to products_path }
+      format.turbo_stream do
+        render turbo_stream: [
+          turbo_stream.update("total-quantity", @order.total_quantity),
+        ]
+      end
+    end
   end
 
   def index

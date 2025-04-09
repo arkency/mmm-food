@@ -27,6 +27,7 @@
     <% if order.next_preparation_status %>
       <%= button_to advance_order_restaurant_path(order),
                     method: :patch,
+                    data: { turbo_frame: "orders" },
                     class: "cursor-pointer hover:bg-black hover:text-white  ml-auto  flex  items-center justify-center bg-gray-50 border border-gray-300 text-sm rounded-full" do %>
         <span class="hidden group-hover:block pl-4">Move</span> <span class="text-sm size-10 shrink-0 flex items-center justify-center">&rarr;</span>
       <% end %>

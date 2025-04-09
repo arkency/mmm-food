@@ -2,7 +2,9 @@ class SimulateOrderProcessJob < ApplicationJob
   queue_as :default
 
   def perform(order_id, status)
-    Order.find(order_id).update(status: status)
+    order = Order.find(order_id)
+    order.status = status
+    order.save!
 
     if status == "paid"
       daily_income = Order
@@ -15,6 +17,7 @@ class SimulateOrderProcessJob < ApplicationJob
 
       Turbo::StreamsChannel.broadcast_replace_to("restaurant", target: "chart", partial: "restaurant/chart", locals: { daily_income:  })
       Turbo::StreamsChannel.broadcast_update_to("restaurant", target: "total-income-today", content: daily_income.to_a.last.last)
+      Turbo::StreamsChannel.broadcast_prepend_to("restaurant", target: "new-orders", partial: "restaurant/order", locals: { order: })
     end
 
     Turbo::StreamsChannel.broadcast_update_to(

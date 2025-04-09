@@ -20,4 +20,15 @@ module OrderHelper
             "🚫"
         end
     end
+
+    def status_to_kitchen_kanban_id(status)
+        case status.to_s
+        when "paid"
+            "new-orders"
+        when "preparing"
+            "preparing-orders"
+        when "ready_for_pick_up"
+            "done-orders"
+        end
+    end
 end

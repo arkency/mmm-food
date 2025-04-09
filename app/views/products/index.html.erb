@@ -4,6 +4,7 @@
 
 <%= render "search" %>
 
+<%= turbo_frame_tag "results" do %>
 <% if @products.any? %>
 <ul class="grid grid-cols-1 gap-4 @md:grid-cols-2 @[46rem]:grid-cols-3">
   <% @products.each do |product| %>
@@ -28,6 +29,7 @@
     No products found :(
   </div>
 </div>
+<% end %>
 <% end %>
 </div>
 <%= render "sidebar" %>

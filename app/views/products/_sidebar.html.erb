@@ -1,5 +1,6 @@
 <aside>
     <div class="bg-white p-8 rounded-lg shadow-lg sticky top-[6rem]">
+      <%= turbo_frame_tag "sidebar" do %>
         <h2 class="text-xl uppercase font-bold mb-6 flex justify-between items-center">Your order <span class="text-sm text-gray-500">(<%= pluralize(@order.total_quantity, "Product") %>)</span></h2>
         <ul class="divide-y divide-gray-200 -mx-2 mb-2">
             <% @order.order_items.each do |item| %>
@@ -24,5 +25,6 @@
             <a href="<%= orders_clear_path	%>" class=" text-gray-500" data-turbo="false"><i class="fa-solid fa-trash"></i></a>
             <a href="<%= order_path(@order.uid) %>" class="bg-teal-400 hover:bg-teal-500 transition-colors text-white px-4 py-2 rounded-full font-bold text-sm uppercase tracking-wide">Go to Checkout &rarr;</a>
         </div>
+  <% end %>
     </div>
 </aside>

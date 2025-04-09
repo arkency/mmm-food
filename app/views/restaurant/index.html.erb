@@ -1,7 +1,7 @@
 <%= turbo_stream_from "restaurant" %>
 <div class=" my-12 px-8 flex justify-center items-center">
   <h1 class="text-2xl">Total income today:  <span class="font-bold" id="total_income_today">
-      <%= @total_income_today %>
+      <span id="total-income-today"><%= @total_income_today %></span>
     </span> PLN</h1>
 </div>
 <%= turbo_frame_tag "orders" do %>

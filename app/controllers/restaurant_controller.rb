@@ -23,7 +23,11 @@ class RestaurantController < ApplicationController
   def advance_order
     @order = Order.find(params[:id])
     @order.advance_order!
-    redirect_to restaurant_index_path
+
+    respond_to do |format|
+      format.html { redirect_to restaurant_index_path }
+      format.turbo_stream
+      end
   end
 
   def edit_order

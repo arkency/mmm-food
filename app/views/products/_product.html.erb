@@ -1,3 +1,4 @@
+<%= turbo_frame_tag dom_id(product) do %>
 <div class="flex flex-col justify-between items-center bg-white p-4 rounded-xl gap-4 shadow-xl shadow-gray-200/50">
   <div class="w-full aspect-square rounded-md overflow-hidden bg-gray-100 relative">
     <% if product.image.attached? %>
@@ -22,4 +23,4 @@
     <span class="text-lg font-extrabold"><%= product.price %> PLN</span>
     <a href="<%= add_to_order_product_path(product) %>" class="bg-teal-400 hover:bg-teal-500 transition-colors text-white px-4 py-2 rounded-full font-bold text-sm uppercase tracking-wide">Order</a>
   </p>
-</div>
+</div><% end %>

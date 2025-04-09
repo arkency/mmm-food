@@ -1,0 +1,7 @@
+<tr class="text-sm  *:bg-white *:first:rounded-l-xl *:last:rounded-r-xl *:p-4">
+  <td class=" font-medium"><%= record.id %></td>
+  <td class=""><%= status_icon(record.status) %> <%= record.status.humanize %></td>
+  <td class=""><%= record.order_items.count %></td>
+  <td class=""><%= record.created_at.strftime("%d/%m/%Y") %></td>
+  <td class=" text-right"><%= record.total_price %> PLN</td>
+</tr>

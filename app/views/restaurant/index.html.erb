@@ -8,11 +8,16 @@
 </div>
 <div class="grid grid-cols-3 gap-4">
   <div class="flex flex-col items-start bg-gray-50 hover:bg-white/75 p-4 rounded-xl shadow-xl shadow-gray-200/50 transition-colors">
-    <h3 class="font-bold text-lg mb-2">To prepare</h3>
+    <h3 class="font-bold text-lg mb-2">New orders</h3>
     <ul class="flex flex-col gap-4 w-full">
       <% @to_do.each do |order| %>
         <li>
           <%= render "order", order: order %>
+        </li>
+      <% end %>
+      <% if @to_do.empty? %>
+        <li>
+          <p class="text-gray-500">No orders to prepare</p>
         </li>
       <% end %>
     </ul>
@@ -25,37 +30,46 @@
           <%= render "order", order: order %>
         </li>
       <% end %>
+      <% if @preparing.empty? %>
+        <li>
+          <p class="text-gray-500">No orders in preparing</p>
+        </li>
+      <% end %>
     </ul>
   </div>
   <div class="flex flex-col items-start bg-gray-50 hover:bg-white/75 p-4 rounded-xl shadow-xl shadow-gray-200/50 transition-colors">
-    <h3 class="font-bold text-lg mb-2">Done</h3>
+    <h3 class="font-bold text-lg mb-2">Ready for pick up</h3>
     <ul class="flex flex-col gap-4 w-full">
       <% @done.each do |order| %>
         <li>
           <%= render "order", order: order %>
         </li>
       <% end %>
+      <% if @done.empty? %>
+        <li>
+          <p class="text-gray-500">No orders ready for pick up</p>
+        </li>
+      <% end %>
     </ul>
   </div>
 </div>
 <div class="py-8">
-  <h3 class="text-xl font-bold mb-2">Order history</h3>
-  <table class="table-auto w-full text-left border-separate border-spacing-y-1">
+  <h3 class="text-xl font-bold mb-2 ml-4">Order history</h3>
+  <table class="table-auto w-full text-left border-separate border-spacing-y-2">
     <thead>
-      <tr class="text-sm font-semibold text-gray-700">
-        <th class="px-2 py-1">Id</th>
-        <th class="px-2 py-1">Status</th>
-        <th class="px-2 py-1">Items</th>
+      <tr class="text-sm font-semibold *:bg-white *:first:rounded-l-xl *:last:rounded-r-xl *:p-4">
+        <th>Id</th>
+        <th>Status</th>
+        <th>Items</th>
+        <th>Date</th>
+        <th class="text-right">Value</th>
       </tr>
     </thead>
     <tbody>
-      <% @records.each do |order| %>
-        <tr class="bg-white rounded shadow-sm">
-          <td class="px-2 py-1 font-medium"><%= order.id %></td>
-          <td class="px-2 py-1"><%= order.status %></td>
-          <td class="px-2 py-1"><%= order.order_items.count %></td>
-        </tr>
+      <% @records.each do |record| %>
+        <%= render "record", record: record %>
       <% end %>
+     
     </tbody>
   </table>
   <% if @pagy.pages > 1 %>

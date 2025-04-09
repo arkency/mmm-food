@@ -1,0 +1,4 @@
+<%= turbo_stream.prepend(status_to_kitchen_kanban_id(@order.status)) do %>
+  <%= render 'restaurant/order', order: @order %>
+<% end %>
+<%= turbo_stream.remove(@order) %>

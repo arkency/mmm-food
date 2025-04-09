@@ -1,16 +1,13 @@
-<div class="py-4">
-  <h2 class="text-2xl font-bold">Total income today:</h2>
-  <p id="total_income_today">
-    <%= @total_income_today %>
-  </p>
+<div class=" my-12 px-8 flex justify-center items-center">
+  <h1 class="text-2xl">Total income today:  <span class="font-bold" id="total_income_today">
+      <%= @total_income_today %>
+    </span> PLN</h1>
 </div>
-
 <div class="bg-white p-4 rounded-xl shadow-xl shadow-gray-200/50 mb-6">
   <%= column_chart @daily_income, colors: ["#14b8a6"] %>
 </div>
-
 <div class="grid grid-cols-3 gap-4">
-  <div class="flex flex-col items-start bg-white p-4 rounded-xl shadow-xl shadow-gray-200/50">
+  <div class="flex flex-col items-start bg-gray-50 hover:bg-white/75 p-4 rounded-xl shadow-xl shadow-gray-200/50 transition-colors">
     <h3 class="font-bold text-lg mb-2">To prepare</h3>
     <ul class="flex flex-col gap-4 w-full">
       <% @to_do.each do |order| %>
@@ -20,8 +17,7 @@
       <% end %>
     </ul>
   </div>
-
-  <div class="flex flex-col items-start bg-white p-4 rounded-xl shadow-xl shadow-gray-200/50">
+  <div class="flex flex-col items-start bg-gray-50 hover:bg-white/75 p-4 rounded-xl shadow-xl shadow-gray-200/50 transition-colors">
     <h3 class="font-bold text-lg mb-2">Preparing</h3>
     <ul class="flex flex-col gap-4 w-full">
       <% @preparing.each do |order| %>
@@ -31,8 +27,7 @@
       <% end %>
     </ul>
   </div>
-
-  <div class="flex flex-col items-start bg-white p-4 rounded-xl shadow-xl shadow-gray-200/50">
+  <div class="flex flex-col items-start bg-gray-50 hover:bg-white/75 p-4 rounded-xl shadow-xl shadow-gray-200/50 transition-colors">
     <h3 class="font-bold text-lg mb-2">Done</h3>
     <ul class="flex flex-col gap-4 w-full">
       <% @done.each do |order| %>
@@ -43,39 +38,37 @@
     </ul>
   </div>
 </div>
-
 <div class="py-8">
   <h3 class="text-xl font-bold mb-2">Order history</h3>
-
   <table class="table-auto w-full text-left border-separate border-spacing-y-1">
     <thead>
-    <tr class="text-sm font-semibold text-gray-700">
-      <th class="px-2 py-1">Id</th>
-      <th class="px-2 py-1">Status</th>
-      <th class="px-2 py-1">Items</th>
-    </tr>
+      <tr class="text-sm font-semibold text-gray-700">
+        <th class="px-2 py-1">Id</th>
+        <th class="px-2 py-1">Status</th>
+        <th class="px-2 py-1">Items</th>
+      </tr>
     </thead>
     <tbody>
-    <% @records.each do |order| %>
-      <tr class="bg-white rounded shadow-sm">
-        <td class="px-2 py-1 font-medium"><%= order.id %></td>
-        <td class="px-2 py-1"><%= order.status %></td>
-        <td class="px-2 py-1"><%= order.order_items.count %></td>
-      </tr>
-    <% end %>
+      <% @records.each do |order| %>
+        <tr class="bg-white rounded shadow-sm">
+          <td class="px-2 py-1 font-medium"><%= order.id %></td>
+          <td class="px-2 py-1"><%= order.status %></td>
+          <td class="px-2 py-1"><%= order.order_items.count %></td>
+        </tr>
+      <% end %>
     </tbody>
   </table>
   <% if @pagy.pages > 1 %>
-  <div class="flex justify-center">
-    <nav class="flex gap-2 p-3 border border-gray-200 rounded-full mt-6 bg-white">
-      <% (1..@pagy.pages).each do |page| %>
-        <% if page == @pagy.page %>
-          <span class=" font-bold flex size-8 items-center justify-center hover:text-gray-800 rounded-full bg-gray-100 text-gray-600 "><%= page %></span>
-        <% else %>
-          <%= link_to page, url_for(page: page), class: "  flex size-8 items-center justify-center rounded-full text-gray-400 hover:text-gray-800 " %>
+    <div class="flex justify-center">
+      <nav class="flex gap-2 p-3 border border-gray-200 rounded-full mt-6 bg-white">
+        <% (1..@pagy.pages).each do |page| %>
+          <% if page == @pagy.page %>
+            <span class=" font-bold flex size-8 items-center justify-center hover:text-gray-800 rounded-full bg-gray-100 text-gray-600 "><%= page %></span>
+          <% else %>
+            <%= link_to page, url_for(page: page), class: "  flex size-8 items-center justify-center rounded-full text-gray-400 hover:text-gray-800 " %>
+          <% end %>
         <% end %>
-      <% end %>
-    </nav>
-  </div>
+      </nav>
+    </div>
   <% end %>
 </div>

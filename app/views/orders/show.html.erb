@@ -1,8 +1,6 @@
-<main >
-  <% case @order.status %>
-    <% when "created" %>
-      <%= render "form", order: @order %>
-    <% else %>
-      <%= render "status", order: @order %>
-  <% end %>
-</main>
+<% case @order.status %>
+<% when "created" %>
+  <%= render "form", order: @order %>
+<% else %>
+  <%= render "status", order: @order %>
+<% end %>

@@ -1,34 +1,29 @@
 <div class="max-w-2xl mx-auto w-full mt-12 ">
-<h1 class="text-2xl font-bold mb-6 ml-8">Order summary</h1>
-<div class=" bg-white rounded-lg p-8 space-y-6">
-
-<%= render "progress", status: order.status %>
-
-
-<div>
-<ul class="py-4 divide-y divide-gray-200">
-    <% order.order_items.each do |item|     %>
-        <li class="flex items-center gap-4 py-4">
+  <h1 class="text-2xl font-bold mb-6 ml-8">Order summary</h1>
+  <div class=" bg-white rounded-lg p-8 space-y-6">
+    <%= render "progress", status: order.status %>
+    <div>
+      <ul class="py-4 divide-y divide-gray-200">
+        <% order.order_items.each do |item|     %>
+          <li class="flex items-center gap-4 py-4">
             <%= image_tag item.product.image, class: "size-12 rounded-lg" %>
             <div class="flex items-center gap-2 w-full">
-                <span class="size-6  flex items-center justify-center bg-gray-50 border border-gray-300 text-xs rounded-md"><%= item.quantity %></span>
-                &times;
-                <%= item.product.name %>
-                <span class="font-bold ml-auto"> <%= item.product.price*item.quantity %> PLN</span>
+              <span class="size-6  flex items-center justify-center bg-gray-50 border border-gray-300 text-xs rounded-md"><%= item.quantity %></span>
+              &times;
+              <%= item.product.name %>
+              <span class="font-bold ml-auto"> <%= item.product.price*item.quantity %> PLN</span>
             </div>
-        </li>
-    <% end %>
-</ul>
-
-<p class=" text-right">Total price: <span class="font-bold"><%= order.total_price %> PLN</span></p>
-</div>
-<div>
-    <h2 class="text-lg font-bold mb-2">Delivery address</h2>
-    <p><%= order.name %></p>
-    <p><%= order.street %></p>
-    <p><%= order.city %></p>
-    <p><%= order.zip_code %></p>
+          </li>
+        <% end %>
+      </ul>
+      <p class=" text-right">Total price: <span class="font-bold"><%= order.total_price %> PLN</span></p>
     </div>
-
-</div>
+    <div>
+      <h2 class="text-lg font-bold mb-2">Delivery address</h2>
+      <p><%= order.name %></p>
+      <p><%= order.street %></p>
+      <p><%= order.city %></p>
+      <p><%= order.zip_code %></p>
+    </div>
+  </div>
 </div>

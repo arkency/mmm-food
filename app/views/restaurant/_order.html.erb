@@ -1,37 +1,35 @@
-<div class="bg-white p-4 rounded-2xl shadow-sm flex flex-col justify-between gap-4 relative border border-gray-200">
-
-  <div class="space-y-2">
-    <p class="text-sm text-gray-500 font-semibold">Ordered to:</p>
-    <p class="text-base font-bold text-gray-800 leading-tight"><%= order.city %>, <%= order.street %></p>
-
-    <div>
-      <p class="text-sm text-gray-500 font-semibold">Dishes:</p>
-      <ul class="list-disc list-inside text-sm text-gray-800 space-y-1 pl-2">
-        <% order.order_items.each do |item| %>
-          <li><span class="font-semibold"><%= item.product.name %></span> x <%= item.quantity %></li>
-        <% end %>
-      </ul>
-    </div>
-  </div>
-
-  <% if order.next_preparation_status %>
+<div class="bg-white p-4 rounded-lg  flex  group flex-col justify-between gap-4 relative border border-gray-200 hover:border-gray-400 transition-colors">
+  <div class="space-y-1">
     <div class="flex justify-between">
-      <%= link_to restaurant_show_order_path(order),
-                    class: "bg-teal-400 hover:bg-teal-500 text-white font-bold p-3 rounded-full transition-colors shadow-md" do %>
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-        </svg>
+      <div>
+        <p class=" text-gray-800 leading-none font-semibold"><%= order.city %>, <%= order.street %></p>
+        <p class="text-sm text-gray-500 "><%= order.name %></p>
+      </div>
+      <%= link_to restaurant_edit_order_path(order),
+                    class: "group-hover:opacity-100 opacity-0 transition-opacity text-gray-400 hover:text-gray-800" do %>
+        <i class="fa-solid fa-pen-to-square"></i>
       <% end %>
-
+    </div>
+    <ul class="py-4 divide-y divide-gray-200">
+      <% order.order_items.each do |item|     %>
+        <li class="flex items-center gap-4 py-2">
+          <%= image_tag item.product.image, class: "size-12 rounded-lg aspect-square block" %>
+          <div class="flex items-center gap-2 w-full">
+            <span class="size-6  flex items-center justify-center bg-gray-50 border border-gray-300 text-xs rounded-md font-bold"><%= item.quantity %></span>
+            &times;
+            <%= item.product.name %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+    <div class="flex justify-end group/move">
+    <% if order.next_preparation_status %>
       <%= button_to advance_order_restaurant_path(order),
                     method: :patch,
-                    class: "bg-teal-400 hover:bg-teal-500 text-white font-bold p-3 rounded-full transition-colors shadow-md justify-self-end" do %>
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 11-1.414-1.414L14.586 11H4a1 1 0 110-2h10.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
-        </svg>
+                    class: "cursor-pointer hover:bg-black hover:text-white  ml-auto  flex  items-center justify-center bg-gray-50 border border-gray-300 text-sm rounded-full" do %>
+        <span class="hidden group-hover:block pl-4">Move</span> <span class="text-sm size-10 shrink-0 flex items-center justify-center">&rarr;</span>
       <% end %>
+    <% end %>
     </div>
-  <% end %>
-
+  </div>
 </div>

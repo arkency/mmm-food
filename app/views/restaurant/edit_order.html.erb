@@ -1,25 +1,31 @@
 <%= form_with model: @order, url: restaurant_adjust_order_path(@order), method: :patch, class: "bg-white p-4 rounded-2xl shadow-sm flex justify-between gap-4 relative border border-gray-200" do |f| %>
-  <div class="space-y-4 w-full">
-
+  <div class="space-y-1 w-full">
     <div>
-      <p class="text-sm text-gray-500 font-semibold mb-1">Ordered to:</p>
       <div class="flex gap-2">
         <%= f.text_field :city, class: "w-1/2 rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-800 shadow-sm focus:ring-2 focus:ring-teal-400" %>
         <%= f.text_field :street, class: "w-1/2 rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-800 shadow-sm focus:ring-2 focus:ring-teal-400" %>
       </div>
+      <p class="text-sm text-gray-500 mt-2"><%= @order.name %></p>
     </div>
-
     <div>
-      <p class="text-sm text-gray-500 font-semibold mb-1">Dishes:</p>
       <div>
-        <ul class="list-disc list-inside text-sm text-gray-800 space-y-1 pl-2">
-          <% @order.order_items.each do |item| %>
-            <li><span class="font-semibold"><%= item.product.name %></span> x <%= item.quantity %></li>
+        <ul class="py-4 divide-y divide-gray-200">
+          <% @order.order_items.each do |item|     %>
+            <li class="flex items-center gap-4 py-2">
+              <%= image_tag item.product.image, class: "size-12 rounded-lg aspect-square block" %>
+              <div class="flex items-center gap-2 w-full">
+                <span class="size-6  flex items-center justify-center bg-gray-50 border border-gray-300 text-xs rounded-md font-bold"><%= item.quantity %></span>
+                &times;
+                <%= item.product.name %>
+              </div>
+            </li>
           <% end %>
         </ul>
       </div>
     </div>
-
-    <%= f.submit "Save", class: "bg-teal-400 hover:bg-teal-500 text-white font-bold py-3 px-8 rounded-md transition-colors shadow-md" %>
+    <div class="flex gap-6 items-center justify-end">
+      <%= link_to "Cancel", restaurant_path, class: "text-gray-600 hover:text-gray-800 hover:underline" %>
+      <%= f.submit "Save", class: "border-teal-500 border-1 text-teal-500 hover:bg-teal-500 hover:text-white  py-2 px-4 rounded-full transition-colors" %>
+    </div>
   </div>
 <% end %>

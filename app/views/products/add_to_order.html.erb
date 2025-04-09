@@ -5,7 +5,7 @@
 <div class="flex flex-col justify-between items-center bg-white p-4 rounded-xl gap-4 max-w-sm mx-auto w-full">
   <div class="w-full h-48 rounded-md overflow-hidden">
 <% if @product.image.attached? %>
-  <%= image_tag @product.image, class: "w-full h-full object-cover" %>
+  <%= image_tag url_for(@product.image), class: "w-full h-full object-cover" %>
 <% else %>
   <%= image_tag "default_product.png", class: "w-full h-full object-cover" %>
 <% end %>

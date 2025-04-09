@@ -13,7 +13,7 @@
     <ul class="py-4 divide-y divide-gray-200">
       <% order.order_items.each do |item|     %>
         <li class="flex items-center gap-4 py-2">
-          <%= image_tag item.product.image, class: "size-12 rounded-lg aspect-square block" %>
+          <%= image_tag url_for(item.product.image), class: "size-12 rounded-lg aspect-square block" %>
           <div class="flex items-center gap-2 w-full">
             <span class="size-6  flex items-center justify-center bg-gray-50 border border-gray-300 text-xs rounded-md font-bold"><%= item.quantity %></span>
             &times;

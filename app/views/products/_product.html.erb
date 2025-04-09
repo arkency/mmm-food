@@ -1,7 +1,7 @@
 <div class="flex flex-col justify-between items-center bg-white p-4 rounded-xl gap-4 shadow-xl shadow-gray-200/50">
   <div class="w-full aspect-square rounded-md overflow-hidden bg-gray-100 relative">
     <% if product.image.attached? %>
-      <%= image_tag product.image, class: "w-full h-full object-cover", alt: product.name, loading: "lazy" %>
+      <%= image_tag url_for(product.image), class: "w-full h-full object-cover", alt: product.name, loading: "lazy" %>
     <% else %>
       <p>No image</p>
     <% end %>

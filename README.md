@@ -349,6 +349,60 @@ Adjust the code in the controller, it doesn't use `status`.
 </details>
 
 
+### `13` Autosubmit search form
+
+We have a search form in the products index. It doesn't submit when we type, and it's not very reactive - let's fix that.
+
+<details> 
+  <summary>Step 1</summary>
+  Wrap results in a turbo frame. `app/views/products/index.html.erb`
+
+  Check how it works now.
+
+  `git checkout ex13_step1`
+</details>
+
+<details>
+  <summary>Step 2</summary>
+  Add `data: { turbo_frame: "results" }` to the search form `app/views/products/_search.html.erb`
+
+  `git checkout ex13_step2`
+</details>
+
+<details>
+  <summary>Step 3</summary>
+  Create new stimulus controller `rails g stimulus search`.
+  Next add it to the search form `app/views/products/_search.html.erb` `data-controller="search"`
+  Next add console.log to the controller `app/javascript/controllers/search_controller.js` `connect()` so we can see when it's connected
+
+  `git checkout ex13_step3`
+</details>
+
+<details>
+  <summary>Step 4</summary>
+  Let's add a new method to the controller `app/javascript/controllers/search_controller.js` `submit()`, and import debounce from `debounce` npm package.
+
+  In the connect method add `this.submit = debounce(this.submit, 300)` which will debounce the submit method by 300ms.
+
+  submit() should call `this.element.requestSubmit()`
+
+  finally, add `data: { action: "input->search#submit" }` to the input field `app/views/products/_search.html.erb`
+
+  `git checkout ex13_step4`
+</details>
+
+<details>
+  <summary>Step 5</summary>
+  
+  Let's handle the url change. Notice the url is not updating when we type.
+
+  Add `data: { turbo_action: "advance" }` to the form `app/views/products/_search.html.erb`
+
+  `git checkout ex13_step5`
+</details>
+
+
+
 ### `06` Let's talk about morph vs stream
 
 ### `07` Improve the adding to basket experience

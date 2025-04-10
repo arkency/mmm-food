@@ -307,6 +307,14 @@ We suggest moving the `<li>` element into the turbo frame tag of order.
 <summary>Step 5</summary>
 Fix the error that occurs in browsers dev console when moving the order from the last column.
 
+```erb
+<% if status_to_kitchen_kanban_id(@order.status) %>
+  <%= turbo_stream.prepend(status_to_kitchen_kanban_id(@order.status)) do %>
+    <%= render 'restaurant/order', order: @order %>
+  <% end %>
+<% end %>
+```
+
 `git checkout ex11_step_5`
 </details>
 

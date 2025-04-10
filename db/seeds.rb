@@ -84,10 +84,14 @@ products_data.each do |product_data|
   end
 end
 
+User.create!(email:"lukasz@arkency.com", password:"password", password_confirmation:"password")
+User.create!(email:"maciek@arkency.com", password:"password", password_confirmation:"password")
+
+user_ids = User.pluck(:id)
 
 20.times do
   order = Order.create!(
-    status: %w[created paid delivered cancelled preparing ready_for_pick_up out_for_delivery].sample,
+    status: %w[created paid delivered preparing ready_for_pick_up out_for_delivery].sample,
     uid: SecureRandom.uuid,
     phone: Faker::PhoneNumber.cell_phone,
     email: Faker::Internet.email,
@@ -95,7 +99,9 @@ end
     city: Faker::Address.city,
     zip_code: Faker::Address.zip_code,
     country: Faker::Address.country,
-    name: Faker::Name.name
+    name: Faker::Name.name,
+    created_at: Faker::Time.between(from: 7.day.ago, to: 1.day.ago),
+    user_id: user_ids.sample
   )
 
   products.sample(rand(1..5)).each do |product|

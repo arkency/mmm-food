@@ -76,4 +76,4 @@ gem "pagy", "~> 9.3"
 
 gem "chartkick", "~> 5.1"
 
-gem "groupdate", "~> 6.5"
+gem "groupdate", "~> 6.7"

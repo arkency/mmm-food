@@ -74,6 +74,6 @@ gem "devise", "~> 4.9"
 
 gem "pagy", "~> 9.3"
 
-gem "chartkick", "~> 5.1"
+gem "chartkick", "~> 5.2"
 
 gem "groupdate", "~> 6.5"
